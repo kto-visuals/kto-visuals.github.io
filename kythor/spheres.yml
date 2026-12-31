@@ -1,0 +1,94 @@
+snega:
+  name: '&f&lСфера Снега'
+  price: 5000
+  fire: 0
+  attr:
+  - max_health:+:2:+1 сердце
+glubin:
+  name: '&3&lСфера Глубин'
+  price: 10000
+  fire: 0
+  attr:
+  - water_movement_efficiency:+:0.6:Быстрое плавание
+  - oxygen_bonus:+:4:Дольше дышишь под водой
+  - armor:+:1:+1 броня
+vetra:
+  name: '&a&lСфера Ветра'
+  price: 15000
+  fire: 0
+  attr:
+  - movement_speed:*:0.12:+12% скорость
+  - safe_fall_distance:+:4:Падение мягче на 4 блока
+  - max_health:+:-2:-1 сердце
+rudokopa:
+  name: '&7&lСфера Рудокопа'
+  price: 20000
+  fire: 0
+  attr:
+  - block_break_speed:*:0.3:+30% скорость копания
+  - luck:+:1:+1 удача
+medvedya:
+  name: '&6&lСфера Медведя'
+  price: 30000
+  fire: 0
+  attr:
+  - armor:+:4:+4 броня
+  - knockback_resistance:+:0.2:Меньше отбрасывает
+  - movement_speed:*:-0.08:-8% скорость
+volka:
+  name: '&8&lСфера Волка'
+  price: 40000
+  fire: 0
+  attr:
+  - attack_damage:+:2:+2 урон
+  - attack_speed:*:0.1:+10% скорость удара
+  - armor:+:-2:-2 брони
+titana:
+  name: '&5&lСфера Титана'
+  price: 40
+  fire: 1
+  attr:
+  - max_health:+:6:+3 сердца
+  - armor_toughness:+:2:+2 твёрдость брони
+  - movement_speed:*:-0.1:-10% скорость
+aresa:
+  name: '&c&lСфера Ареса'
+  price: 40
+  fire: 1
+  attr:
+  - attack_damage:+:4:+4 урон
+  - max_health:+:-4:-2 сердца
+ikara:
+  name: '&e&lСфера Икара'
+  price: 50
+  fire: 1
+  attr:
+  - movement_speed:*:0.15:+15% скорость
+  - jump_strength:*:0.2:Прыжок выше
+  - safe_fall_distance:+:8:Падение мягче на 8 блоков
+new_year:
+  name: '&b&lСфера Нового года'
+  price: 70
+  fire: 1
+  attr:
+  - max_health:+:4:+2 сердца
+  - attack_damage:+:1:+1 урон
+  - movement_speed:*:0.05:+5% скорость
+haosa:
+  name: '&4&lСфера Хаоса'
+  price: 100
+  fire: 1
+  attr:
+  - attack_damage:+:4:+4 урон
+  - movement_speed:*:0.12:+12% скорость
+  - max_health:+:4:+2 сердца
+  - armor:+:-3:-3 брони
+kythor:
+  name: '&d&lСфера Kythor'
+  price: 200
+  fire: 1
+  attr:
+  - max_health:+:6:+3 сердца
+  - attack_damage:+:3:+3 урон
+  - movement_speed:*:0.1:+10% скорость
+  - armor:+:2:+2 броня
