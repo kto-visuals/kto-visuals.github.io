@@ -2,21 +2,22 @@ package kythor;
 import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;import java.util.concurrent.*;import java.util.function.*;
 import org.bukkit.*;import org.bukkit.block.*;import org.bukkit.boss.*;import org.bukkit.command.*;import org.bukkit.configuration.*;import org.bukkit.configuration.file.*;
 import org.bukkit.enchantments.*;import org.bukkit.entity.*;import org.bukkit.event.*;import org.bukkit.event.Event.Result;import org.bukkit.event.block.*;import org.bukkit.event.entity.*;import org.bukkit.event.inventory.*;import org.bukkit.event.player.*;
-import org.bukkit.inventory.*;import org.bukkit.inventory.meta.*;import org.bukkit.persistence.*;import org.bukkit.plugin.java.*;import org.bukkit.potion.*;
+import org.bukkit.inventory.*;import org.bukkit.inventory.meta.*;import org.bukkit.persistence.*;import org.bukkit.plugin.java.*;import org.bukkit.potion.*;import net.milkbowl.vault.economy.Economy;
 public final class Kythor extends JavaPlugin implements Listener{
  static Kythor I;static final String P="§b§lKythor §8» §f";static final Random R=new Random();
- World main,spawn;NamespacedKey DRILL;Claims claims;Mine mine;Quests quests;Kits kits;Rtp rtp;
+ World main,spawn;NamespacedKey DRILL;Claims claims;Mine mine;Quests quests;Kits kits;Rtp rtp;Ah ah;
+ static final char COIN='\uE201',FIRE='\uE202';
  static final Map<String,Character> GL=new HashMap<>();
  static{String[] g={"default","aqua","hydra","triton","phonix","nebula","osiris","morph","axolot","d_admin","sponsor","tiktok","tiktok_plus","youtube","stajer","helper","moder","st_moder","spectator","ml_admin","md_admin","md_curator","kp_curator","admin","zam_owner","owner"};for(int i=0;i<g.length;i++)GL.put(g[i],(char)(0xE100+i));}
  @Override public void onEnable(){I=this;int bad=Check.run(this);if(bad>0)getLogger().severe("API: не найдено "+bad);
   DRILL=new NamespacedKey(this,"drill");main=Bukkit.getWorlds().get(0);
   spawn=Bukkit.getWorld("spawn");if(spawn==null)spawn=new WorldCreator("spawn").environment(World.Environment.NORMAL).generateStructures(false).generator(new Void()).createWorld();
   spawn.setSpawnFlags(false,false);spawn.setSpawnLocation(0,201,6);spawn.setTime(13400);spawn.setStorm(true);spawn.setWeatherDuration(Integer.MAX_VALUE);
-  kits=new Kits(this);quests=new Quests(this);claims=new Claims(this);mine=new Mine(this);rtp=new Rtp(this);
-  for(Listener l:new Listener[]{this,claims,mine,quests})Bukkit.getPluginManager().registerEvents(l,this);
+  kits=new Kits(this);quests=new Quests(this);claims=new Claims(this);mine=new Mine(this);rtp=new Rtp(this);ah=new Ah(this);
+  for(Listener l:new Listener[]{this,claims,quests,mine})Bukkit.getPluginManager().registerEvents(l,this);
   Bukkit.getScheduler().runTaskTimer(this,this::tick,20,5);
-  Bukkit.getScheduler().runTaskTimer(this,()->{rtp.fill();mine.second();},40,20);
-  Bukkit.getScheduler().runTaskTimer(this,()->{Data.saveAll();claims.save();spawn.setTime(13400);},6000,6000);
+  Bukkit.getScheduler().runTaskTimer(this,()->{rtp.fill();mine.second();Side.hook();},40,20);
+  Bukkit.getScheduler().runTaskTimer(this,()->{Data.saveAll();claims.save();ah.expire();spawn.setTime(13400);},6000,6000);
   getLogger().info("Готово: китов "+kits.all.size()+", этапов "+quests.stages.size()+", приватов "+claims.list.size()+", ошибок API "+bad);}
  @Override public void onDisable(){Data.saveAll();if(claims!=null)claims.save();if(mine!=null)mine.bar.removeAll();}
  Location spawnLoc(){return new Location(spawn,0.5,201,6.5,180,0);}
@@ -27,7 +28,8 @@ public final class Kythor extends JavaPlugin implements Listener{
  static void msg(CommandSender s,String m){s.sendMessage(P+m);}
  static String time(long s){long d=s/86400,h=s%86400/3600,m=s%3600/60;StringBuilder b=new StringBuilder();if(d>0)b.append(d).append("д ");if(h>0)b.append(h).append("ч ");if(m>0&&d==0)b.append(m).append("м ");if(s<3600)b.append(s%60).append("с");return b.toString().trim();}
  static void give(Player p,Collection<ItemStack> l){for(ItemStack i:l)for(ItemStack r:p.getInventory().addItem(i.clone()).values())p.getWorld().dropItem(p.getLocation(),r);}
- static void money(Player p,int n){Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"essentials:eco give "+p.getName()+" "+n);}
+ static String num(long n){return String.format(Locale.US,"%,d",n).replace(',',' ');}
+ static String cost(long n,boolean f){return f?"§6"+num(n)+" §f"+FIRE:"§e"+num(n)+" §f"+COIN;}
  // ---- предмет из строки: материал|кол-во|имя|чары|метки
  static ItemStack item(String spec){String[] a=spec.split("\\|",-1);Material m=Material.matchMaterial(a[0].trim());if(m==null||m==Material.AIR)throw new IllegalArgumentException("нет предмета "+a[0]);
   ItemStack i=new ItemStack(m,a.length>1&&!a[1].isBlank()?Integer.parseInt(a[1].trim()):1);ItemMeta t=i.getItemMeta();if(a.length>2&&!a[2].isBlank())t.setDisplayName(a[2].replace('&','§'));
@@ -35,7 +37,7 @@ public final class Kythor extends JavaPlugin implements Listener{
   if(a.length>4)for(String f:a[4].split(",")){f=f.trim();if(f.equals("drill")){t.getPersistentDataContainer().set(I.DRILL,PersistentDataType.INTEGER,1);t.setLore(List.of("§7Копает §b3x3","§8Присядь, чтобы копать по одному"));}
    else if(f.equals("unbreakable"))t.setUnbreakable(true);else if(f.startsWith("potion:")&&t instanceof PotionMeta pm)pm.setBasePotionType(PotionType.valueOf(f.substring(7).toUpperCase(Locale.ROOT)));}
   i.setItemMeta(t);return i;}
- static ItemStack icon(Material m,String n,String... lore){ItemStack i=new ItemStack(m);ItemMeta t=i.getItemMeta();t.setDisplayName(n);t.setLore(Arrays.asList(lore));t.addItemFlags(ItemFlag.values());i.setItemMeta(t);return i;}
+ static ItemStack icon(Material m,String n,String... lore){ItemStack i=new ItemStack(m);ItemMeta t=i.getItemMeta();t.setDisplayName(n);t.setLore(Arrays.asList(lore));t.addItemFlags(ItemFlag.HIDE_ATTRIBUTES,ItemFlag.HIDE_ENCHANTS);i.setItemMeta(t);return i;}
  // ---- меню
  static final class Menu implements InventoryHolder{final Inventory inv;final Map<Integer,BiConsumer<Player,Boolean>> act=new HashMap<>();
   Menu(int rows,String title){inv=Bukkit.createInventory(this,rows*9,title);}
@@ -50,9 +52,12 @@ public final class Kythor extends JavaPlugin implements Listener{
   m.set(11,icon(Material.ENDER_PEARL,"§b§lСлучайная телепортация","§7Мгновенно в новую точку мира","","§e▶ /rtp"),run("rtp"));
   m.set(13,icon(Material.CHEST,"§a§lКиты","§7Наборы вещей и донат-киты","","§e▶ /kits"),(q,r)->kits.menu(q));
   m.set(15,icon(Material.WRITABLE_BOOK,"§6§lЗадания Джамшута","§7Этап: §f"+Math.min(Data.of(p).stage+1,quests.stages.size())+"§7 из §f"+quests.stages.size(),"","§e▶ /jamshut"),(q,r)->quests.menu(q));
-  m.set(20,icon(Material.DIAMOND_PICKAXE,"§3§lАвтошахта","§7Сейчас: "+mine.cur.name,"§7Обновление через §f"+time(mine.left),"§cТам можно драться!","","§e▶ /mine"),run("mine"));
+  m.set(20,icon(Material.DIAMOND_PICKAXE,"§3§lАвтошахта","§7Сейчас: "+mine.cur.name,"§7Обновление через §f"+time(mine.left),"§aPvP выключено","","§e▶ /mine"),run("mine"));
   m.set(22,icon(Material.NETHER_STAR,"§f§lСпавн","§e▶ /spawn"),run("spawn"));
   m.set(24,icon(Material.EMERALD_BLOCK,"§2§lПриваты","§7Поставь ценный блок - и земля твоя","","§e▶ /privat"),(q,r)->claims.menu(q));
+  m.set(28,icon(Material.GOLD_INGOT,"§e§lАукцион","§7Покупай и продавай вещи игроков","§7Продать: §f/ah sell цена","","§e▶ /ah"),(q,r)->ah.menu(q));
+  m.set(34,icon(Material.CLOCK,"§c§lЗадания дня","§7Три новых задания каждый день","","§e▶ /daily"),(q,r)->quests.daily(q));
+  m.set(4,icon(Material.PLAYER_HEAD,"§f"+p.getName(),"§7Монеты: "+cost((long)Eco.coins(p),false),"§7Огоньки: "+cost(Data.of(p).fire,true)),null);
   m.set(30,icon(Material.RED_BED,"§d§lДома","§7/sethome имя, /home имя"),run("home"));
   m.set(32,icon(Material.BOOK,"§e§lПравила"),run("rules"));m.open(p);}
  // ---- команды
@@ -60,26 +65,28 @@ public final class Kythor extends JavaPlugin implements Listener{
   if(n.equals("kythor")){if(!s.hasPermission("kythor.admin")){msg(s,"§cНет прав.");return true;}
    if(a.length>0)switch(a[0]){case"mine"->{mine.reset();msg(s,"Шахта обновляется.");return true;}
     case"resetkd"->{Player t=a.length>1?Bukkit.getPlayer(a[1]):null;if(t==null){msg(s,"§cИгрок не в сети.");return true;}Data.of(t).kd.clear();Data.of(t).dirty=true;msg(s,"Кулдауны сброшены: "+t.getName());return true;}
+    case"fire"->{fire(s,a);return true;}
     case"reload"->{kits=new Kits(this);quests.load();msg(s,"Киты и задания перечитаны.");return true;}
     case"status"->{msg(s,"точек RTP: "+rtp.pool.size()+", шахта: "+mine.cur.name+"§f через "+time(mine.left)+", осталось блоков "+mine.solid()+", приватов "+claims.list.size()+", китов "+kits.all.size()+", этапов "+quests.stages.size());return true;}}
-   msg(s,"/kythor mine | resetkd ник | reload | status");return true;}
+   msg(s,"/kythor mine | resetkd ник | fire give/take/set ник число | reload | status");return true;}
   if(!(s instanceof Player p)){s.sendMessage("Только для игроков");return true;}
-  switch(n){case"rtp"->rtp.cmd(p);case"menu"->mainMenu(p);case"mine"->mine.go(p);case"jamshut"->quests.menu(p);
+  switch(n){case"rtp"->rtp.cmd(p);case"menu"->mainMenu(p);case"mine"->mine.go(p);case"jamshut"->quests.menu(p);case"daily"->quests.daily(p);case"ah"->ah.cmd(p,a);case"ogonki"->msg(p,"У тебя "+cost(Data.of(p).fire,true)+"§f огоньков и "+cost((long)Eco.coins(p),false)+"§f монет.");
    case"kit","kits"->{if(a.length==0)kits.menu(p);else kits.take(p,a[0].toLowerCase(Locale.ROOT));}
    case"spawn"->{if(p.getWorld()==spawn){toSpawn(p);}else warm(p,"Телепорт на спавн",()->toSpawn(p));}
    case"privat"->claims.cmd(p,a);}
   return true;}
- @Override public List<String> onTabComplete(CommandSender s,Command c,String l,String[] a){if(a.length==1)switch(c.getName()){case"kit":case"kits":List<String> o=new ArrayList<>();for(String k:kits.all.keySet())if(k.startsWith(a[0].toLowerCase(Locale.ROOT)))o.add(k);return o;case"privat":return List.of("add","remove","list","info");case"kythor":return List.of("mine","resetkd","reload","status");}return a.length==2?null:List.of();}
+ @Override public List<String> onTabComplete(CommandSender s,Command c,String l,String[] a){if(a.length==1)switch(c.getName()){case"kit":case"kits":List<String> o=new ArrayList<>();for(String k:kits.all.keySet())if(k.startsWith(a[0].toLowerCase(Locale.ROOT)))o.add(k);return o;case"privat":return List.of("add","remove","list","info");case"ah":return List.of("sell","my","search");case"kythor":return List.of("mine","resetkd","fire","reload","status");}return a.length==2?null:List.of();}
+ void fire(CommandSender s,String[] a){if(a.length<4||!a[3].matches("\\d{1,9}")||!a[2].matches("[A-Za-z0-9_]{3,16}")){msg(s,"/kythor fire give/take/set ник число");return;}long n=Long.parseLong(a[3]);Player o=Bukkit.getPlayerExact(a[2]);UUID u=o!=null?o.getUniqueId():Bukkit.getOfflinePlayer(a[2]).getUniqueId();boolean had=Data.M.containsKey(u);Data d=Data.of(u);d.fire=switch(a[1]){case"give"->d.fire+n;case"take"->Math.max(0,d.fire-n);default->n;};d.dirty=true;d.save();msg(s,"Огоньки игрока "+a[2]+": "+num(d.fire));if(o!=null)msg(o,"Твои огоньки: "+cost(d.fire,true));if(!had&&o==null)Data.M.remove(u);}
  // стоять на месте 3 секунды
  final Set<UUID> warming=new HashSet<>();
  void warm(Player p,String t,Runnable r){if(!warming.add(p.getUniqueId()))return;Location a=p.getLocation();msg(p,t+" через §b3 секунды§f, не двигайся.");
   Bukkit.getScheduler().runTaskLater(this,()->{warming.remove(p.getUniqueId());if(!p.isOnline())return;Location b=p.getLocation();if(b.getWorld()!=a.getWorld()||b.distanceSquared(a)>1){msg(p,"§cТелепорт отменён: ты сдвинулся.");return;}r.run();},60);}
  // ---- вход, смерть, урон
- @EventHandler public void join(PlayerJoinEvent e){Player p=e.getPlayer();boolean first=!p.hasPlayedBefore();Location l=p.getLocation();
-  if(first||l.getWorld()==main&&l.getY()>150&&Math.abs(l.getX())<110&&Math.abs(l.getZ())<80)Bukkit.getScheduler().runTaskLater(this,()->{toSpawn(p);if(first)give(p,kits.all.get("start").items);},2);}
- @EventHandler public void quit(PlayerQuitEvent e){warming.remove(e.getPlayer().getUniqueId());mine.bar.removePlayer(e.getPlayer());Data.unload(e.getPlayer().getUniqueId());}
+ @EventHandler public void join(PlayerJoinEvent e){Player p=e.getPlayer();boolean first=!p.hasPlayedBefore();ah.notify(p);
+  if(first)Bukkit.getScheduler().runTaskLater(this,()->{toSpawn(p);if(first)give(p,kits.all.get("start").items);},2);}
+ @EventHandler public void quit(PlayerQuitEvent e){ah.view.remove(e.getPlayer().getUniqueId());Side.C.remove(e.getPlayer().getUniqueId());warming.remove(e.getPlayer().getUniqueId());mine.bar.removePlayer(e.getPlayer());Data.unload(e.getPlayer().getUniqueId());}
  @EventHandler(priority=EventPriority.HIGHEST) public void respawn(PlayerRespawnEvent e){if(!e.isBedSpawn()&&!e.isAnchorSpawn())e.setRespawnLocation(spawnLoc());}
- @EventHandler(priority=EventPriority.LOW) public void dmg(EntityDamageEvent e){if(e.getEntity() instanceof Player p&&p.getWorld()==spawn&&(p.getLocation().getX()<200||e.getCause()==EntityDamageEvent.DamageCause.VOID))e.setCancelled(true);}
+ @EventHandler(priority=EventPriority.LOW) public void dmg(EntityDamageEvent e){if(e.getEntity() instanceof Player p&&p.getWorld()==spawn)e.setCancelled(true);}
  @EventHandler public void food(FoodLevelChangeEvent e){if(e.getEntity().getWorld()==spawn&&e.getFoodLevel()<e.getEntity().getFoodLevel())e.setCancelled(true);}
  // ---- бур 3x3
  boolean drilling;
@@ -93,10 +100,10 @@ public final class Kythor extends JavaPlugin implements Listener{
  public static final class Snow extends org.bukkit.generator.BiomeProvider{public Biome getBiome(org.bukkit.generator.WorldInfo w,int x,int y,int z){return Biome.SNOWY_PLAINS;}public List<Biome> getBiomes(org.bukkit.generator.WorldInfo w){return List.of(Biome.SNOWY_PLAINS);}}
 }
 // ================= данные игрока
-final class Data{static final Map<UUID,Data> M=new HashMap<>();final File f;final Map<String,Long> kd=new HashMap<>();int stage;final Map<Integer,Integer> pr=new HashMap<>();boolean dirty;
- Data(UUID u){f=new File(Kythor.I.getDataFolder(),"data/"+u+".yml");if(f.exists()){YamlConfiguration y=YamlConfiguration.loadConfiguration(f);stage=y.getInt("stage");ConfigurationSection s=y.getConfigurationSection("kd");if(s!=null)for(String k:s.getKeys(false))kd.put(k,s.getLong(k));s=y.getConfigurationSection("progress");if(s!=null)for(String k:s.getKeys(false))pr.put(Integer.parseInt(k),s.getInt(k));}}
- static Data of(Player p){return M.computeIfAbsent(p.getUniqueId(),Data::new);}
- void save(){if(!dirty)return;YamlConfiguration y=new YamlConfiguration();y.set("stage",stage);kd.forEach((k,v)->y.set("kd."+k,v));pr.forEach((k,v)->y.set("progress."+k,v));try{y.save(f);dirty=false;}catch(IOException e){Kythor.I.getLogger().severe("Не сохранено: "+e);}}
+final class Data{static final Map<UUID,Data> M=new HashMap<>();final File f;final Map<String,Long> kd=new HashMap<>();int stage;long fire,day;final Map<Integer,Integer> dp=new HashMap<>();final Set<Integer> dc=new HashSet<>();final Map<Integer,Integer> pr=new HashMap<>();boolean dirty;
+ Data(UUID u){f=new File(Kythor.I.getDataFolder(),"data/"+u+".yml");if(f.exists()){YamlConfiguration y=YamlConfiguration.loadConfiguration(f);stage=y.getInt("stage");fire=y.getLong("fire");day=y.getLong("day");for(String x:y.getStringList("daydone"))dc.add(Integer.parseInt(x));ConfigurationSection z=y.getConfigurationSection("dayprogress");if(z!=null)for(String k:z.getKeys(false))dp.put(Integer.parseInt(k),z.getInt(k));ConfigurationSection s=y.getConfigurationSection("kd");if(s!=null)for(String k:s.getKeys(false))kd.put(k,s.getLong(k));s=y.getConfigurationSection("progress");if(s!=null)for(String k:s.getKeys(false))pr.put(Integer.parseInt(k),s.getInt(k));}}
+ static Data of(Player p){return of(p.getUniqueId());}static Data of(UUID u){return M.computeIfAbsent(u,Data::new);}
+ void save(){if(!dirty)return;YamlConfiguration y=new YamlConfiguration();y.set("stage",stage);y.set("fire",fire);y.set("day",day);List<String> l=new ArrayList<>();for(int i:dc)l.add(""+i);y.set("daydone",l);dp.forEach((k,v)->y.set("dayprogress."+k,v));kd.forEach((k,v)->y.set("kd."+k,v));pr.forEach((k,v)->y.set("progress."+k,v));try{y.save(f);dirty=false;}catch(IOException e){Kythor.I.getLogger().severe("Не сохранено: "+e);}}
  static void saveAll(){for(Data d:M.values())d.save();}
  static void unload(UUID u){Data d=M.remove(u);if(d!=null)d.save();}}
 // ================= киты
@@ -106,9 +113,9 @@ final class Kits{static final class Kit{String id,name,rank;Material icon;long c
    for(String i:s.getStringList("items"))try{t.items.add(Kythor.item(i));}catch(Exception e){k.getLogger().severe("Кит "+id+": "+e.getMessage());}
    if(t.icon==null){k.getLogger().severe("Кит "+id+": иконка");t.icon=Material.CHEST;}all.put(id,t);}}
  boolean can(Player p,Kit t){return t.rank==null||p.hasPermission("kythor.kit."+t.id);}
- long wait(Player p,Kit t){Long l=Data.of(p).kd.get(t.id);return l==null?0:Math.max(0,(l-System.currentTimeMillis()+999)/1000);}
+ long wait(Player p,Kit t){if(p.hasPermission("kythor.kit.nocd"))return 0;Long l=Data.of(p).kd.get(t.id);return l==null?0:Math.max(0,(l-System.currentTimeMillis()+999)/1000);}
  void menu(Player p){Kythor.Menu m=new Kythor.Menu(6,"§8Киты Kythor").frame(Material.LIGHT_BLUE_STAINED_GLASS_PANE,Material.BLUE_STAINED_GLASS_PANE);int a=10,b=28;
-  for(Kit t:all.values()){boolean c=can(p,t);long w=wait(p,t);List<String> l=new ArrayList<>();if(t.rank!=null)l.add("§fПривилегия: "+Kythor.GL.get(t.rank));l.add("§7Перезарядка: §f"+Kythor.time(t.cd));l.add("§7Предметов: §f"+t.items.size());l.add("");l.add(!c?"§c✖ Нужна привилегия":w>0?"§e⌛ Будет через "+Kythor.time(w):"§a✔ Можно забрать");l.add("");l.add("§bЛКМ §7- взять   §bПКМ §7- посмотреть");
+  for(Kit t:all.values()){boolean c=can(p,t);long w=wait(p,t);List<String> l=new ArrayList<>();if(t.rank!=null)l.add("§fПривилегия: "+Kythor.GL.get(t.rank));l.add("§7Перезарядка: §f"+Kythor.time(t.cd));int cn=0;for(ItemStack q:t.items){if(cn++==8){l.add("§8и ещё "+(t.items.size()-8)+"...");break;}l.add("§8• §f"+Util.label(q));}l.add("");l.add(!c?"§c✖ Нужна привилегия":w>0?"§e⌛ Будет через "+Kythor.time(w):"§a✔ Можно забрать");l.add("");l.add("§bЛКМ §7- взять   §bПКМ §7- посмотреть");
    int s;if(t.rank==null){s=a++;if(a==17)a=19;}else{s=b++;if(b==35)b=37;}
    ItemStack i=Kythor.icon(t.icon,t.name,l.toArray(new String[0]));if(c&&w==0){ItemMeta q=i.getItemMeta();q.setEnchantmentGlintOverride(true);i.setItemMeta(q);}
    m.set(s,i,(q,r)->{if(r)view(q,t);else{take(q,t.id);menu(q);}});}
@@ -118,26 +125,44 @@ final class Kits{static final class Kit{String id,name,rank;Material icon;long c
   long w=wait(p,t);if(w>0){Kythor.msg(p,"Кит "+t.name+" §fбудет через §e"+Kythor.time(w));Kythor.snd(p,"minecraft:entity.villager.no",.8f,1);return;}
   Data d=Data.of(p);d.kd.put(id,System.currentTimeMillis()+t.cd*1000);d.dirty=true;d.save();Kythor.give(p,t.items);Kythor.msg(p,"Получен кит "+t.name);Kythor.snd(p,"minecraft:entity.player.levelup",.7f,1.3f);}}
 // ================= задания Джамшута
-final class Quests implements Listener{static final class Task{String type,name;Material mat;EntityType ent;int n;}
- static final class Stage{String name;int money;List<Task> tasks=new ArrayList<>();List<ItemStack> reward=new ArrayList<>();}
- List<Stage> stages=new ArrayList<>();final Kythor k;Quests(Kythor k){this.k=k;load();}
- void load(){List<Stage> o=new ArrayList<>();YamlConfiguration y=Util.yml("quests.yml");for(String id:y.getKeys(false)){ConfigurationSection s=y.getConfigurationSection(id);Stage g=new Stage();g.name=s.getString("name").replace('&','§');g.money=s.getInt("money");
+final class Quests implements Listener{static final class Task{String type,name;Material mat;EntityType ent;int n,coins,fire;}
+ static final class Stage{String name;int money,fire;List<Task> tasks=new ArrayList<>();List<ItemStack> reward=new ArrayList<>();}
+ List<Stage> stages=new ArrayList<>();List<Task> pool=new ArrayList<>();final Kythor k;Quests(Kythor k){this.k=k;load();}
+ Task parse(String t){String[] a=t.split("\\|");Task q=new Task();q.type=a[0];q.n=Integer.parseInt(a[2]);q.name=a[3];if(a.length>5){q.coins=Integer.parseInt(a[4]);q.fire=Integer.parseInt(a[5]);}
+  if(q.type.equals("kill")){q.ent=EntityType.valueOf(a[1].toUpperCase(Locale.ROOT));q.mat=a[1].equals("player")?Material.PLAYER_HEAD:Material.matchMaterial(a[1]+"_spawn_egg");if(q.mat==null)q.mat=Material.IRON_SWORD;}else{q.mat=Material.matchMaterial(a[1]);if(q.mat==null)throw new IllegalArgumentException(a[1]);}return q;}
+ void load(){List<Stage> o=new ArrayList<>();List<Task> dl=new ArrayList<>();YamlConfiguration y=Util.yml("quests2.yml");for(String id:y.getKeys(false)){if(id.equals("daily")){for(String s:y.getStringList(id))try{dl.add(parse(s));}catch(Exception e){k.getLogger().severe("Задание дня "+s+": "+e);}continue;}
+   ConfigurationSection s=y.getConfigurationSection(id);Stage g=new Stage();g.name=s.getString("name").replace('&','§');g.money=s.getInt("money");g.fire=s.getInt("fire");
    for(String r:s.getStringList("reward"))try{g.reward.add(Kythor.item(r));}catch(Exception e){k.getLogger().severe("Этап "+id+": "+e.getMessage());}
-   for(String t:s.getStringList("tasks")){String[] a=t.split("\\|");Task q=new Task();q.type=a[0];q.n=Integer.parseInt(a[2]);q.name=a[3];try{if(q.type.equals("kill")){if(!a[1].equals("player"))q.mat=Material.matchMaterial(a[1]+"_spawn_egg");else q.mat=Material.PLAYER_HEAD;q.ent=EntityType.valueOf(a[1].toUpperCase(Locale.ROOT));if(q.mat==null)q.mat=Material.IRON_SWORD;}else{q.mat=Material.matchMaterial(a[1]);if(q.mat==null)throw new IllegalArgumentException(a[1]);}g.tasks.add(q);}catch(Exception e){k.getLogger().severe("Этап "+id+" задание "+t+": "+e);}}
-   o.add(g);}stages=o;}
- void menu(Player p){Data d=Data.of(p);if(d.stage>=stages.size()){Kythor.msg(p,"§6Джамшут: §fВсё, начальник, работы больше нет! Ты прошёл все этапы.");return;}
-  Stage g=stages.get(d.stage);Kythor.Menu m=new Kythor.Menu(5,"§8Джамшут · этап "+(d.stage+1)+" из "+stages.size()).frame(Material.ORANGE_STAINED_GLASS_PANE,Material.YELLOW_STAINED_GLASS_PANE);int done=0,sl=10;
-  for(int i=0;i<g.tasks.size();i++){Task t=g.tasks.get(i);int c=Math.min(d.pr.getOrDefault(i,0),t.n);boolean ok=c>=t.n;if(ok)done++;int id=i;int b=c*20/t.n;
-   m.set(sl++,ok?Kythor.icon(Material.LIME_STAINED_GLASS_PANE,"§a✔ "+t.name,"§7Выполнено"):Kythor.icon(t.mat,"§e"+t.name,"§a"+"|".repeat(b)+"§8"+"|".repeat(20-b)+" §f"+c+"§7/§f"+t.n,"",t.type.equals("give")?"§e▶ Нажми, чтобы сдать из инвентаря":t.type.equals("mine")?"§7Засчитывается, когда добываешь":"§7Засчитывается за убийства"),ok||!t.type.equals("give")?null:(q,r)->hand(q,id));if(sl==17)sl=19;}
-  boolean all=done==g.tasks.size();List<String> l=new ArrayList<>(List.of("§7Готово: §f"+done+"§7 из §f"+g.tasks.size(),"","§fНаграда:","§a+ $"+g.money));for(ItemStack s:g.reward)l.add("§b+ "+(s.getItemMeta().hasDisplayName()?s.getItemMeta().getDisplayName():Util.nice(s.getType()))+" §7x"+s.getAmount());l.add("");l.add(all?"§a▶ Нажми, чтобы забрать!":"§cСначала выполни все задания");
-  m.set(31,Kythor.icon(all?Material.ENDER_CHEST:Material.CHEST,g.name,l.toArray(new String[0])),all?(q,r)->claim(q):null);m.set(40,Kythor.icon(Material.ARROW,"§fНазад"),(q,r)->k.mainMenu(q));m.open(p);}
- void hand(Player p,int i){Data d=Data.of(p);if(d.stage>=stages.size())return;Stage g=stages.get(d.stage);if(i>=g.tasks.size())return;Task t=g.tasks.get(i);int need=t.n-d.pr.getOrDefault(i,0),got=0;PlayerInventory v=p.getInventory();
+   for(String t:s.getStringList("tasks"))try{g.tasks.add(parse(t));}catch(Exception e){k.getLogger().severe("Этап "+id+" задание "+t+": "+e);}o.add(g);}stages=o;pool=dl;}
+ int count(){int n=0;for(Stage s:stages)n+=s.tasks.size();return n;}
+ // список этапов
+ void menu(Player p){Data d=Data.of(p);Kythor.Menu m=new Kythor.Menu(6,"§8Джамшут · все этапы").frame(Material.ORANGE_STAINED_GLASS_PANE,Material.YELLOW_STAINED_GLASS_PANE);int sl=10;
+  for(int i=0;i<stages.size();i++){Stage g=stages.get(i);int id=i,done=0;if(i==d.stage)for(int q=0;q<g.tasks.size();q++)if(d.pr.getOrDefault(q,0)>=g.tasks.get(q).n)done++;
+   List<String> l=new ArrayList<>();l.add(i<d.stage?"§a✔ Пройден":i==d.stage?"§e▶ Сейчас: "+done+" из "+g.tasks.size():"§c✖ Сначала пройди прошлые этапы");l.add("");l.add("§fНаграда:");l.add("§8• "+Kythor.cost(g.money,false));l.add("§8• "+Kythor.cost(g.fire,true));for(ItemStack s:g.reward)l.add("§8• §f"+Util.label(s));l.add("");l.add("§e▶ Открыть задания");
+   ItemStack ic=Kythor.icon(i<d.stage?Material.LIME_CONCRETE:i==d.stage?Material.YELLOW_CONCRETE:Material.RED_CONCRETE,g.name,l.toArray(new String[0]));ic.setAmount(i+1);m.set(sl++,ic,(q,r)->stage(q,id));if(sl==17)sl=19;if(sl==26)sl=28;}
+  m.set(40,Kythor.icon(Material.CLOCK,"§c§lЗадания дня","§7Три новых задания каждый день","","§e▶ Открыть"),(q,r)->daily(q));m.set(49,Kythor.icon(Material.ARROW,"§fНазад"),(q,r)->k.mainMenu(q));m.open(p);}
+ ItemStack taskIcon(Task t,int c,boolean active,boolean taken){boolean ok=c>=t.n;int b=c*20/t.n;List<String> l=new ArrayList<>();l.add("§a"+"|".repeat(b)+"§8"+"|".repeat(20-b)+" §f"+c+"§7 из §f"+t.n);if(t.coins>0){l.add("");l.add("§fНаграда: "+Kythor.cost(t.coins,false)+"  "+Kythor.cost(t.fire,true));}l.add("");
+  l.add(taken?"§a✔ Награда получена":ok?(t.coins>0?"§a▶ Нажми, чтобы забрать награду":"§a✔ Выполнено"):!active?"§8Этап ещё закрыт":t.type.equals("give")?"§e▶ Нажми, чтобы сдать из инвентаря":t.type.equals("mine")?"§7Засчитывается, когда добываешь":"§7Засчитывается за убийства");
+  ItemStack i=Kythor.icon(ok?Material.LIME_DYE:t.mat,(ok?"§a✔ ":"§e")+t.name,l.toArray(new String[0]));if(!ok)i.setAmount(Math.max(1,Math.min(i.getMaxStackSize(),t.n)));return i;}
+ // задания этапа и настоящая награда
+ void stage(Player p,int si){if(si>=stages.size())return;Data d=Data.of(p);Stage g=stages.get(si);boolean cur=si==d.stage,past=si<d.stage;Kythor.Menu m=new Kythor.Menu(6,"§8Джамшут · этап "+(si+1)+" из "+stages.size()).frame(Material.ORANGE_STAINED_GLASS_PANE,Material.YELLOW_STAINED_GLASS_PANE);int done=0,sl=10;
+  for(int i=0;i<g.tasks.size();i++){Task t=g.tasks.get(i);int c=past?t.n:cur?Math.min(d.pr.getOrDefault(i,0),t.n):0;if(c>=t.n)done++;int id=i;m.set(sl++,taskIcon(t,c,cur,false),cur&&c<t.n&&t.type.equals("give")?(q,r)->{hand(q,false,id);stage(q,si);}:null);if(sl==17)sl=19;}
+  boolean all=cur&&done==g.tasks.size();m.set(31,Kythor.icon(all?Material.ENDER_CHEST:Material.CHEST,"§6§lНаграда за этап","§8• "+Kythor.cost(g.money,false),"§8• "+Kythor.cost(g.fire,true),"§8• §fи предметы ниже","",past?"§a✔ Уже получена":all?"§a▶ Нажми, чтобы забрать!":"§7Готово заданий: §f"+done+"§7 из §f"+g.tasks.size()),all?(q,r)->claim(q):null);
+  int n=Math.min(7,g.reward.size()),s=37+(7-n)/2;for(int i=0;i<n;i++)m.inv.setItem(s+i,g.reward.get(i));
+  m.set(49,Kythor.icon(Material.ARROW,"§fК этапам"),(q,r)->menu(q));m.open(p);}
+ // ---- задания дня
+ List<Task> today(Data d){long now=System.currentTimeMillis()/86400000L;if(d.day!=now){d.day=now;d.dp.clear();d.dc.clear();d.dirty=true;}List<Task> l=new ArrayList<>(pool);Collections.shuffle(l,new Random(now*7919));return l.subList(0,Math.min(3,l.size()));}
+ void daily(Player p){Data d=Data.of(p);List<Task> l=today(d);Kythor.Menu m=new Kythor.Menu(3,"§8Задания дня").frame(Material.RED_STAINED_GLASS_PANE,Material.WHITE_STAINED_GLASS_PANE);long left=86400-System.currentTimeMillis()/1000%86400;
+  for(int i=0;i<l.size();i++){Task t=l.get(i);int id=i,c=Math.min(d.dp.getOrDefault(i,0),t.n);boolean got=d.dc.contains(i);m.set(11+i*2,taskIcon(t,c,true,got),got?null:c>=t.n?(q,r)->{takeDaily(q,id);daily(q);}:t.type.equals("give")?(q,r)->{hand(q,true,id);daily(q);}:null);}
+  m.set(22,Kythor.icon(Material.ARROW,"§fНазад","§7Новые задания через §f"+Kythor.time(left)),(q,r)->k.mainMenu(q));m.open(p);}
+ void takeDaily(Player p,int i){Data d=Data.of(p);List<Task> l=today(d);if(i>=l.size()||d.dc.contains(i)||d.dp.getOrDefault(i,0)<l.get(i).n)return;Task t=l.get(i);d.dc.add(i);d.fire+=t.fire;d.dirty=true;d.save();Eco.add(p,t.coins);Kythor.msg(p,"Награда за задание дня: "+Kythor.cost(t.coins,false)+"  "+Kythor.cost(t.fire,true));Kythor.snd(p,"minecraft:entity.player.levelup",.7f,1.4f);}
+ void hand(Player p,boolean day,int i){Data d=Data.of(p);List<Task> l=day?today(d):d.stage<stages.size()?stages.get(d.stage).tasks:List.of();if(i>=l.size())return;Task t=l.get(i);int need=t.n-(day?d.dp:d.pr).getOrDefault(i,0),got=0;PlayerInventory v=p.getInventory();
   for(int s=0;s<36&&got<need;s++){ItemStack it=v.getItem(s);if(it==null||it.getType()!=t.mat||it.hasItemMeta()&&(it.getItemMeta().hasDisplayName()||it.getItemMeta().hasEnchants()))continue;int q=Math.min(it.getAmount(),need-got);got+=q;if(q==it.getAmount())v.setItem(s,null);else it.setAmount(it.getAmount()-q);}
-  if(got==0){Kythor.msg(p,"§6Джамшут: §fНету у тебя этого, начальник.");Kythor.snd(p,"minecraft:entity.villager.no",.8f,1);return;}add(p,i,got);Kythor.snd(p,"minecraft:entity.villager.yes",.8f,1.1f);menu(p);}
- void add(Player p,int i,int n){Data d=Data.of(p);Task t=stages.get(d.stage).tasks.get(i);int c=d.pr.getOrDefault(i,0);if(c>=t.n)return;c=Math.min(t.n,c+n);d.pr.put(i,c);d.dirty=true;if(c>=t.n){Kythor.msg(p,"§6Джамшут: §fЗадание готово: §a"+t.name);Kythor.snd(p,"minecraft:entity.experience_orb.pickup",1,1.2f);}}
- void claim(Player p){Data d=Data.of(p);if(d.stage>=stages.size())return;Stage g=stages.get(d.stage);for(int i=0;i<g.tasks.size();i++)if(d.pr.getOrDefault(i,0)<g.tasks.get(i).n)return;d.stage++;d.pr.clear();d.dirty=true;d.save();Kythor.give(p,g.reward);Kythor.money(p,g.money);p.closeInventory();p.sendTitle("§6Этап пройден!",g.name,10,60,20);Kythor.snd(p,"minecraft:ui.toast.challenge_complete",.8f,1);Bukkit.broadcastMessage(Kythor.P+"§e"+p.getName()+" §fпрошёл "+g.name+" §fу Джамшута!");}
- void event(Player p,String ty,Object o){Data d=Data.of(p);if(d.stage>=stages.size())return;List<Task> l=stages.get(d.stage).tasks;for(int i=0;i<l.size();i++){Task t=l.get(i);if(t.type.equals(ty)&&(ty.equals("kill")?t.ent==o:t.mat==o))add(p,i,1);}}
- @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void brk(BlockBreakEvent e){if(e.getPlayer().getGameMode()==GameMode.SURVIVAL)event(e.getPlayer(),"mine",e.getBlock().getType());}
+  if(got==0){Kythor.msg(p,"§6Джамшут: §fНету у тебя этого, начальник.");Kythor.snd(p,"minecraft:entity.villager.no",.8f,1);return;}add(p,day,i,got);Kythor.snd(p,"minecraft:entity.villager.yes",.8f,1.1f);}
+ void add(Player p,boolean day,int i,int n){Data d=Data.of(p);Task t=(day?today(d):stages.get(d.stage).tasks).get(i);Map<Integer,Integer> m=day?d.dp:d.pr;int c=m.getOrDefault(i,0);if(c>=t.n)return;c=Math.min(t.n,c+n);m.put(i,c);d.dirty=true;if(c>=t.n){Kythor.msg(p,(day?"§cЗадание дня готово: §a":"§6Джамшут: §fЗадание готово: §a")+t.name+(day?" §7(забери в /daily)":""));Kythor.snd(p,"minecraft:entity.experience_orb.pickup",1,1.2f);}}
+ void claim(Player p){Data d=Data.of(p);if(d.stage>=stages.size())return;Stage g=stages.get(d.stage);for(int i=0;i<g.tasks.size();i++)if(d.pr.getOrDefault(i,0)<g.tasks.get(i).n)return;d.stage++;d.pr.clear();d.fire+=g.fire;d.dirty=true;d.save();Kythor.give(p,g.reward);Eco.add(p,g.money);p.closeInventory();Kythor.msg(p,"Награда: "+Kythor.cost(g.money,false)+"  "+Kythor.cost(g.fire,true)+"§f и предметы.");p.sendTitle("§6Этап пройден!",g.name,10,60,20);Kythor.snd(p,"minecraft:ui.toast.challenge_complete",.8f,1);Bukkit.broadcastMessage(Kythor.P+"§e"+p.getName()+" §fпрошёл "+g.name+" §fу Джамшута!");}
+ void event(Player p,String ty,Object o){Data d=Data.of(p);for(int z=0;z<2;z++){boolean day=z==1;List<Task> l=day?today(d):d.stage<stages.size()?stages.get(d.stage).tasks:List.of();for(int i=0;i<l.size();i++){Task t=l.get(i);if(t.type.equals(ty)&&(ty.equals("kill")?t.ent==o:t.mat.name().equals(o)))add(p,day,i,1);}}}
+ @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void brk(BlockBreakEvent e){if(e.getPlayer().getGameMode()==GameMode.SURVIVAL)event(e.getPlayer(),"mine",e.getBlock().getType().name().replace("DEEPSLATE_",""));}
  @EventHandler public void death(EntityDeathEvent e){Player q=e.getEntity().getKiller();if(q!=null&&q!=e.getEntity())event(q,"kill",e.getEntity().getType());}}
 // ================= автошахта
 final class Mine implements Listener{static final int X0=288,X1=312,Z0=-12,Z1=12,Y0=187,Y1=199;
@@ -152,7 +177,7 @@ final class Mine implements Listener{static final int X0=288,X1=312,Z0=-12,Z1=12
  Mine(Kythor k){this.k=k;bar=Bukkit.createBossBar("Автошахта",BarColor.BLUE,BarStyle.SEGMENTED_10);Bukkit.getScheduler().runTaskLater(k,this::reset,100);}
  boolean in(Location l){return l.getWorld()==k.spawn&&l.getX()>200;}
  boolean pit(int x,int y,int z){return x>=X0&&x<=X1&&z>=Z0&&z<=Z1&&y>=Y0&&y<=Y1;}
- void go(Player p){Runnable r=()->{p.setFallDistance(0);p.teleportAsync(new Location(k.spawn,300.5,201,20.5,180,0));Kythor.msg(p,"Автошахта: "+cur.name+"§f, обновление через §b"+Kythor.time(left)+"§f. Осторожно, здесь PvP!");};if(p.getWorld()==k.spawn)r.run();else k.warm(p,"Телепорт на шахту",r);}
+ void go(Player p){Runnable r=()->{p.setFallDistance(0);p.teleportAsync(new Location(k.spawn,300.5,201,20.5,180,0));Kythor.msg(p,"Автошахта: "+cur.name+"§f, обновление через §b"+Kythor.time(left)+"§f.");};if(p.getWorld()==k.spawn)r.run();else k.warm(p,"Телепорт на шахту",r);}
  void second(){if(Bukkit.getOnlinePlayers().isEmpty())return;left--;
   for(Player p:Bukkit.getOnlinePlayers()){if(in(p.getLocation()))bar.addPlayer(p);else bar.removePlayer(p);}
   bar.setTitle("§fАвтошахта: "+cur.name+" §8• §fобновление через §b"+Kythor.time(Math.max(0,left)));bar.setColor(cur.c);bar.setProgress(Math.max(0,Math.min(1,left/300.0)));
@@ -209,8 +234,55 @@ final class Claims implements Listener{static final class C{UUID owner;String na
   if(c.mem.isEmpty())m.set(13,Kythor.icon(Material.NAME_TAG,"§fДрузей пока нет","§7Добавить: §b/privat add ник","§7(стоя в привате)"),null);m.set(30,Kythor.icon(Material.GLOWSTONE_DUST,"§bПоказать границы"),(q,r)->{q.closeInventory();show(q,c);});m.set(32,Kythor.icon(Material.ARROW,"§fНазад"),(q,r)->menu(q));m.open(p);}
  void cmd(Player p,String[] a){if(a.length==0||a[0].equals("list")){menu(p);return;}C c=at(p.getLocation());if(c==null){Kythor.msg(p,"Здесь нет привата.");return;}if(a[0].equals("info")){Kythor.msg(p,"Приват игрока §b"+c.name+"§f, размер "+(c.r*2+1));show(p,c);return;}
   if(!c.owner.equals(p.getUniqueId())){Kythor.msg(p,"§cЭто не твой приват.");return;}if(a.length<2||!a[1].matches("[A-Za-z0-9_]{3,16}")){Kythor.msg(p,"/privat add ник, /privat remove ник");return;}String n=a[1].toLowerCase(Locale.ROOT);if(a[0].equals("add")){c.mem.add(n);Kythor.msg(p,"Добавлен §b"+a[1]);}else{c.mem.remove(n);Kythor.msg(p,"Убран §b"+a[1]);}dirty=true;save();}}
+// ================= деньги
+final class Eco{static Economy e;static Economy get(){if(e==null){var r=Bukkit.getServicesManager().getRegistration(Economy.class);if(r!=null)e=r.getProvider();}return e;}
+ static double coins(OfflinePlayer p){Economy x=get();return x==null?0:x.getBalance(p);}
+ static void add(OfflinePlayer p,double n){Economy x=get();if(x!=null&&n>0)x.depositPlayer(p,n);}
+ static boolean take(OfflinePlayer p,double n){Economy x=get();return x!=null&&x.getBalance(p)>=n&&x.withdrawPlayer(p,n).transactionSuccess();}}
+// ================= аукцион
+final class Ah{static final class Lot{int id;UUID seller;String name;ItemStack it;long price,end;boolean fire;}
+ static final class V{int page,sort,cur;String q;}
+ final Kythor k;final File f;final List<Lot> lots=new ArrayList<>();final Map<UUID,List<ItemStack>> box=new HashMap<>();final Map<UUID,V> view=new HashMap<>();int next=1;static final long TTL=172800000L;
+ Ah(Kythor k){this.k=k;f=new File(k.getDataFolder(),"ah.yml");YamlConfiguration y=YamlConfiguration.loadConfiguration(f);next=Math.max(1,y.getInt("next"));ConfigurationSection s=y.getConfigurationSection("lots");if(s!=null)for(String i:s.getKeys(false))try{ConfigurationSection c=s.getConfigurationSection(i);Lot l=new Lot();l.id=Integer.parseInt(i);l.seller=UUID.fromString(c.getString("seller"));l.name=c.getString("name");l.price=c.getLong("price");l.end=c.getLong("end");l.fire=c.getInt("fire")==1;l.it=dec(c.getString("item"));lots.add(l);}catch(Exception e){k.getLogger().severe("Лот "+i+": "+e);}
+  s=y.getConfigurationSection("box");if(s!=null)for(String u:s.getKeys(false)){List<ItemStack> l=new ArrayList<>();for(String i:s.getStringList(u))l.add(dec(i));box.put(UUID.fromString(u),l);}}
+ static String enc(ItemStack i){return Base64.getEncoder().encodeToString(i.serializeAsBytes());}static ItemStack dec(String s){return ItemStack.deserializeBytes(Base64.getDecoder().decode(s));}
+ void save(){YamlConfiguration y=new YamlConfiguration();y.set("next",next);for(Lot l:lots){String p="lots."+l.id+".";y.set(p+"seller",l.seller.toString());y.set(p+"name",l.name);y.set(p+"price",l.price);y.set(p+"end",l.end);y.set(p+"fire",l.fire?1:0);y.set(p+"item",enc(l.it));}box.forEach((u,l)->{if(!l.isEmpty()){List<String> o=new ArrayList<>();for(ItemStack i:l)o.add(enc(i));y.set("box."+u,o);}});try{y.save(f);}catch(IOException e){k.getLogger().severe("Аукцион не сохранён: "+e);}}
+ void expire(){long n=System.currentTimeMillis();boolean c=false;for(Iterator<Lot> i=lots.iterator();i.hasNext();){Lot l=i.next();if(l.end<n){i.remove();box.computeIfAbsent(l.seller,x->new ArrayList<>()).add(l.it);c=true;}}if(c)save();}
+ void notify(Player p){List<ItemStack> l=box.get(p.getUniqueId());if(l!=null&&!l.isEmpty())Bukkit.getScheduler().runTaskLater(k,()->Kythor.msg(p,"На аукционе тебя ждут вещи: §b"+l.size()+"§f. Забери в §e/ah my"),100);}
+ int limit(Player p){for(int n:new int[]{30,20,15,10})if(p.hasPermission("kythor.ah."+n))return n;return 5;}
+ static long price(String s){s=s.toLowerCase(Locale.ROOT).replace(',','.');long m=1;while(s.endsWith("k")||s.endsWith("к")){m*=1000;s=s.substring(0,s.length()-1);}try{double d=Double.parseDouble(s)*m;return d>=1&&d<=1e10?(long)d:-1;}catch(Exception e){return-1;}}
+ void cmd(Player p,String[] a){if(a.length==0){view.remove(p.getUniqueId());menu(p);return;}
+  switch(a[0].toLowerCase(Locale.ROOT)){case"my"->mine(p);case"search"->{V v=new V();v.q=a.length>1?String.join(" ",Arrays.copyOfRange(a,1,a.length)).toLowerCase(Locale.ROOT):null;view.put(p.getUniqueId(),v);menu(p);}
+   case"sell"->sell(p,a);default->Kythor.msg(p,"§e/ah §f- открыть, §e/ah sell цена §f- за монеты, §e/ah sell цена огоньки §f- за огоньки, §e/ah my §f- мои лоты, §e/ah search слово");}}
+ void sell(Player p,String[] a){long c=a.length>1?price(a[1]):-1;if(c<0){Kythor.msg(p,"Возьми вещь в руку и напиши §e/ah sell цена§f. Можно §e10k§f. За огоньки: §e/ah sell цена огоньки");return;}
+  boolean fi=a.length>2&&(a[2].toLowerCase(Locale.ROOT).startsWith("ог")||a[2].toLowerCase(Locale.ROOT).startsWith("f"));if(p.getGameMode()==GameMode.CREATIVE){Kythor.msg(p,"§cВ креативе продавать нельзя.");return;}
+  ItemStack i=p.getInventory().getItemInMainHand();if(i.getType()==Material.AIR){Kythor.msg(p,"§cВозьми вещь в руку.");return;}int n=0;for(Lot l:lots)if(l.seller.equals(p.getUniqueId()))n++;if(n>=limit(p)){Kythor.msg(p,"§cУ тебя уже "+n+" лотов, это максимум.");return;}
+  Lot l=new Lot();l.id=next++;l.seller=p.getUniqueId();l.name=p.getName();l.it=i.clone();l.price=c;l.fire=fi;l.end=System.currentTimeMillis()+TTL;p.getInventory().setItemInMainHand(null);lots.add(l);save();p.saveData();Kythor.msg(p,"Выставлено: §f"+Util.label(l.it)+" §fза "+Kythor.cost(c,fi));Kythor.snd(p,"minecraft:block.note_block.pling",.8f,1.5f);}
+ ItemStack show(Lot l,String act){ItemStack i=l.it.clone();ItemMeta m=i.getItemMeta();List<String> o=m.getLore();o=o==null?new ArrayList<>():new ArrayList<>(o);o.add("");o.add("§fЦена: "+Kythor.cost(l.price,l.fire));if(i.getAmount()>1&&l.price>=i.getAmount())o.add("§7За штуку: §f"+Kythor.num(l.price/i.getAmount()));o.add("§fПродавец: §b"+l.name);o.add("§fОсталось: §7"+Kythor.time(Math.max(0,(l.end-System.currentTimeMillis())/1000)));o.add("");o.add(act);m.setLore(o);i.setItemMeta(m);return i;}
+ void menu(Player p){expire();V v=view.computeIfAbsent(p.getUniqueId(),x->new V());List<Lot> l=new ArrayList<>();for(Lot x:lots)if((v.cur==0||(v.cur==2)==x.fire)&&(v.q==null||(Util.label(x.it)+" "+x.it.getType().name()+" "+x.name).toLowerCase(Locale.ROOT).contains(v.q)))l.add(x);
+  if(v.sort==0)Collections.reverse(l);else{Comparator<Lot> c=Comparator.comparingLong(x->x.price);l.sort(v.sort==1?c:c.reversed());}int pages=Math.max(1,(l.size()+44)/45);v.page=Math.max(0,Math.min(v.page,pages-1));
+  Kythor.Menu m=new Kythor.Menu(6,"§8Аукцион · "+(v.page+1)+" из "+pages);for(int i=0;i<45&&v.page*45+i<l.size();i++){Lot x=l.get(v.page*45+i);boolean own=x.seller.equals(p.getUniqueId());m.set(i,show(x,own?"§c▶ Нажми, чтобы снять":"§a▶ Нажми, чтобы купить"),(q,r)->{if(own){cancel(q,x);menu(q);}else confirm(q,x);});}
+  if(l.isEmpty())m.set(22,Kythor.icon(Material.BARRIER,"§cЛотов пока нет","§7Продать: §f/ah sell цена"),null);for(int i=45;i<54;i++)m.set(i,Kythor.icon(Material.YELLOW_STAINED_GLASS_PANE," "),null);
+  if(v.page>0)m.set(45,Kythor.icon(Material.ARROW,"§fПредыдущая"),(q,r)->{v.page--;menu(q);});if(v.page<pages-1)m.set(53,Kythor.icon(Material.ARROW,"§fСледующая"),(q,r)->{v.page++;menu(q);});
+  String[] so={"Сначала новые","Сначала дешёвые","Сначала дорогие"},cu={"Любая валюта","Только монеты","Только огоньки"};m.set(47,Kythor.icon(Material.HOPPER,"§bСортировка","§f"+so[v.sort],"","§e▶ Сменить"),(q,r)->{v.sort=(v.sort+1)%3;menu(q);});m.set(48,Kythor.icon(v.cur==2?Material.BLAZE_POWDER:Material.GOLD_NUGGET,"§bВалюта","§f"+cu[v.cur],"","§e▶ Сменить"),(q,r)->{v.cur=(v.cur+1)%3;v.page=0;menu(q);});
+  m.set(49,Kythor.icon(Material.PLAYER_HEAD,"§fТвой баланс","§7Монеты: "+Kythor.cost((long)Eco.coins(p),false),"§7Огоньки: "+Kythor.cost(Data.of(p).fire,true)),null);int w=box.getOrDefault(p.getUniqueId(),List.of()).size();m.set(50,Kythor.icon(Material.CHEST,"§bМои лоты","§7Вернулось вещей: §f"+w,"","§e▶ Открыть"),(q,r)->mine(q));m.set(51,Kythor.icon(Material.NETHER_STAR,"§fМеню"),(q,r)->k.mainMenu(q));m.open(p);}
+ void confirm(Player p,Lot l){Kythor.Menu m=new Kythor.Menu(3,"§8Купить за "+Kythor.num(l.price)+(l.fire?" огоньков?":" монет?"));for(int i=0;i<27;i++)if(i!=13)m.set(i,i%9<4?Kythor.icon(Material.LIME_STAINED_GLASS_PANE,"§a§lКупить"):i%9>4?Kythor.icon(Material.RED_STAINED_GLASS_PANE,"§c§lОтмена"):Kythor.icon(Material.GRAY_STAINED_GLASS_PANE," "),i%9<4?(q,r)->{buy(q,l);menu(q);}:i%9>4?(q,r)->menu(q):null);m.set(13,show(l,""),null);m.open(p);}
+ void buy(Player p,Lot l){expire();if(!lots.contains(l)){Kythor.msg(p,"§cЭтот лот уже купили или сняли.");return;}if(p.getInventory().firstEmpty()<0){Kythor.msg(p,"§cОсвободи место в инвентаре.");return;}Data d=Data.of(p);if(l.fire){if(d.fire<l.price){Kythor.msg(p,"§cНе хватает огоньков.");return;}d.fire-=l.price;d.dirty=true;d.save();}else if(!Eco.take(p,l.price)){Kythor.msg(p,"§cНе хватает монет.");return;}
+  lots.remove(l);save();if(l.fire){boolean on=Data.M.containsKey(l.seller);Data s=Data.of(l.seller);s.fire+=l.price;s.dirty=true;s.save();if(!on)Data.M.remove(l.seller);}else Eco.add(Bukkit.getOfflinePlayer(l.seller),l.price);
+  Kythor.give(p,List.of(l.it));p.saveData();Kythor.msg(p,"Куплено: §f"+Util.label(l.it)+" §fза "+Kythor.cost(l.price,l.fire));Kythor.snd(p,"minecraft:entity.player.levelup",.7f,1.5f);Player s=Bukkit.getPlayer(l.seller);if(s!=null){Kythor.msg(s,"§b"+p.getName()+" §fкупил §f"+Util.label(l.it)+"§f. Тебе "+Kythor.cost(l.price,l.fire));Kythor.snd(s,"minecraft:block.note_block.pling",.8f,1.8f);}}
+ void cancel(Player p,Lot l){if(!lots.remove(l)){Kythor.msg(p,"§cЛот уже продан.");return;}if(p.getInventory().firstEmpty()<0){box.computeIfAbsent(l.seller,x->new ArrayList<>()).add(l.it);Kythor.msg(p,"Инвентарь полон, вещь ждёт в §e/ah my");}else{Kythor.give(p,List.of(l.it));Kythor.msg(p,"Лот снят.");}save();p.saveData();}
+ void mine(Player p){expire();Kythor.Menu m=new Kythor.Menu(6,"§8Мои лоты");for(int i=0;i<9;i++){m.set(i+27,Kythor.icon(Material.YELLOW_STAINED_GLASS_PANE,"§7Ниже вернувшиеся вещи"),null);}int s=0;for(Lot l:lots)if(l.seller.equals(p.getUniqueId())&&s<27)m.set(s++,show(l,"§c▶ Нажми, чтобы снять"),(q,r)->{cancel(q,l);mine(q);});s=36;for(ItemStack i:box.getOrDefault(p.getUniqueId(),List.of()))if(s<53&&s!=49)m.set(s++,i.clone(),(q,r)->{List<ItemStack> b=box.get(q.getUniqueId());if(b==null||q.getInventory().firstEmpty()<0||!b.remove(i)){mine(q);return;}save();Kythor.give(q,List.of(i));q.saveData();mine(q);});else if(s==49)s++;
+  m.set(49,Kythor.icon(Material.ARROW,"§fК аукциону"),(q,r)->menu(q));m.open(p);}}
+// ================= данные для боковой панели (через API плагина TAB)
+final class Side{static boolean ok;static int tries;
+ static final Map<UUID,Map<String,String>> C=new ConcurrentHashMap<>();
+ static void tick(){for(Player p:Bukkit.getOnlinePlayers()){Data d=Data.of(p);Kythor k=Kythor.I;C.put(p.getUniqueId(),Map.of("coins",Kythor.num((long)Eco.coins(p)),"fire",Kythor.num(d.fire),"kills",""+p.getStatistic(Statistic.PLAYER_KILLS),"deaths",""+p.getStatistic(Statistic.DEATHS),"stage",Math.min(d.stage+1,k.quests.stages.size())+"/"+k.quests.stages.size(),"mine",Kythor.time(Math.max(0,k.mine.left))));}}
+ static void hook(){tick();if(ok||tries>20)return;tries++;try{Class<?> a=Class.forName("me.neznamy.tab.api.TabAPI");Object api=a.getMethod("getInstance").invoke(null);Object pm=a.getMethod("getPlaceholderManager").invoke(api);if(pm==null)return;Class<?> pc=Class.forName("me.neznamy.tab.api.placeholder.PlaceholderManager"),tp=Class.forName("me.neznamy.tab.api.TabPlayer");var reg=pc.getMethod("registerPlayerPlaceholder",String.class,int.class,Function.class);var uid=tp.getMethod("getUniqueId");
+   for(String n:List.of("coins","fire","kills","deaths","stage","mine")){Function<Object,String> g=t->{try{Map<String,String> c=C.get((UUID)uid.invoke(t));return c==null?"0":c.get(n);}catch(Throwable e){return"-";}};reg.invoke(pm,"%kythor_"+n+"%",1000,g);}ok=true;Kythor.I.getLogger().info("Боковая панель подключена к TAB");}catch(Throwable e){if(tries==20)Kythor.I.getLogger().severe("Боковая панель: "+e+" "+e.getCause());}}}
 final class Util{static YamlConfiguration yml(String n){File f=new File(Kythor.I.getDataFolder(),n);if(!f.exists())Kythor.I.saveResource(n,false);return YamlConfiguration.loadConfiguration(f);}
- static final Map<String,String> N=Map.ofEntries(Map.entry("IRON_BLOCK","Железный блок"),Map.entry("GOLD_BLOCK","Золотой блок"),Map.entry("DIAMOND_BLOCK","Алмазный блок"),Map.entry("EMERALD_BLOCK","Изумрудный блок"),Map.entry("NETHERITE_BLOCK","Незеритовый блок"),Map.entry("DIAMOND","Алмаз"),Map.entry("GOLDEN_APPLE","Золотое яблоко"),Map.entry("ENCHANTED_GOLDEN_APPLE","Чарованное яблоко"),Map.entry("TOTEM_OF_UNDYING","Тотем"),Map.entry("NETHERITE_INGOT","Незеритовый слиток"),Map.entry("TNT","ТНТ"),Map.entry("EXPERIENCE_BOTTLE","Пузырёк опыта"),Map.entry("ELYTRA","Элитры"),Map.entry("FIREWORK_ROCKET","Фейерверк"),Map.entry("OBSIDIAN","Обсидиан"),Map.entry("ENDER_PEARL","Эндер-жемчуг"));
+ static final Map<String,String> N=new HashMap<>();static{YamlConfiguration y=YamlConfiguration.loadConfiguration(new InputStreamReader(Kythor.I.getResource("names.yml"),StandardCharsets.UTF_8));for(String k:y.getKeys(false))N.put(k,y.getString(k));}
+ //Map.entry("IRON_BLOCK","Железный блок"),Map.entry("GOLD_BLOCK","Золотой блок"),Map.entry("DIAMOND_BLOCK","Алмазный блок"),Map.entry("EMERALD_BLOCK","Изумрудный блок"),Map.entry("NETHERITE_BLOCK","Незеритовый блок"),Map.entry("DIAMOND","Алмаз"),Map.entry("GOLDEN_APPLE","Золотое яблоко"),Map.entry("ENCHANTED_GOLDEN_APPLE","Чарованное яблоко"),Map.entry("TOTEM_OF_UNDYING","Тотем"),Map.entry("NETHERITE_INGOT","Незеритовый слиток"),Map.entry("TNT","ТНТ"),Map.entry("EXPERIENCE_BOTTLE","Пузырёк опыта"),Map.entry("ELYTRA","Элитры"),Map.entry("FIREWORK_ROCKET","Фейерверк"),Map.entry("OBSIDIAN","Обсидиан"),Map.entry("ENDER_PEARL","Эндер-жемчуг"));
+ static String label(ItemStack s){String n=s.getItemMeta().hasDisplayName()?s.getItemMeta().getDisplayName():nice(s.getType());return n+" §7x"+s.getAmount();}
  static String nice(Material m){return N.getOrDefault(m.name(),m.name().toLowerCase(Locale.ROOT).replace('_',' '));}}
 // проверка, что все методы API есть на сервере
 final class Check{static int run(Kythor k){int bad=0;try(BufferedReader r=new BufferedReader(new InputStreamReader(k.getResource("refs.txt"),StandardCharsets.UTF_8))){String s;while((s=r.readLine())!=null){String[] a=s.split(" ");try{Class<?> c=Class.forName(a[1]);boolean ok=false;if(a[0].equals("F")){ok=c.getField(a[2]).getType().getName().equals(a[3]);}else{if(c.isInterface()!=a[0].equals("I"))throw new Exception("класс/интерфейс");if(a[2].equals("<init>")){for(var m:c.getDeclaredConstructors())if(sig(m.getParameterTypes(),void.class).equals(a[3]))ok=true;}else for(Class<?> q=c;q!=null&&!ok;q=q.getSuperclass()){for(var m:q.getDeclaredMethods())if(m.getName().equals(a[2])&&sig(m.getParameterTypes(),m.getReturnType()).equals(a[3]))ok=true;}if(!ok&&!a[2].equals("<init>"))for(var m:c.getMethods())if(m.getName().equals(a[2])&&sig(m.getParameterTypes(),m.getReturnType()).equals(a[3]))ok=true;if(!ok)for(var m:Object.class.getMethods())if(m.getName().equals(a[2]))ok=true;}

@@ -34,7 +34,8 @@ command-cooldowns:
   heal: 600
   repair: 1800
 starting-balance: 100
-currency-symbol: '$'
+currency-symbol: ' монет'
+currency-symbol-suffix: true
 max-money: 10000000000000
 min-money: 0
 custom-join-message: '&8[&a+&8] &7{PLAYER}'

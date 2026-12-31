@@ -1,0 +1,44 @@
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    new:
+      title: "<#6FE3FF>&lKYTHOR</#2F6BFF>"
+      display-condition: "%player-version-id%>=765;%bedrock%=false"
+      lines:
+        - "&8%date%"
+        - ""
+        - "&f&l%player%"
+        - "%luckperms-prefix%"
+        - " "
+        - "&f Монеты||&e%kythor_coins%"
+        - "&f Огоньки||&6%kythor_fire%"
+        - "  "
+        - "&fУбийства||&a%kythor_kills%"
+        - "&fСмерти||&c%kythor_deaths%"
+        - "&fЭтап Джамшута||&b%kythor_stage%"
+        - "&fАвтошахта||&b%kythor_mine%"
+        - "&fОнлайн||&b%online%"
+        - "   "
+        - "&bkythor.mcserv.xyz"
+    old:
+      title: "<#6FE3FF>&lKYTHOR</#2F6BFF>"
+      lines:
+        - "&8%date%"
+        - ""
+        - "&f&l%player%"
+        - "%luckperms-prefix%"
+        - " "
+        - "&f Монеты &7» &e%kythor_coins%"
+        - "&f Огоньки &7» &6%kythor_fire%"
+        - "  "
+        - "&fУбийства &7» &a%kythor_kills%"
+        - "&fСмерти &7» &c%kythor_deaths%"
+        - "&fЭтап Джамшута &7» &b%kythor_stage%"
+        - "&fАвтошахта &7» &b%kythor_mine%"
+        - "&fОнлайн &7» &b%online%"
+        - "   "
+        - "&bkythor.mcserv.xyz"

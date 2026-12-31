@@ -3,6 +3,7 @@
 &f/menu &7- главное меню
 &f/rtp &7- в случайную точку мира
 &f/kits &7- киты, &f/jamshut &7- задания
+&f/ah &7- аукцион, &f/daily &7- задания дня
 &f/mine &7- автошахта, &f/privat &7- приваты
 &f/sethome&7, &f/home&7, &f/spawn&7, &f/tpa ник
 &8&m                                        

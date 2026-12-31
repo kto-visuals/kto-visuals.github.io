@@ -1,0 +1,240 @@
+s1:
+  name: '&aЭтап 1: Подсобник'
+  money: 2000
+  fire: 2
+  reward:
+  - iron_pickaxe|1|&6Кирка Джамшута|efficiency:4,unbreaking:3
+  - golden_apple|5
+  - gold_block|2|
+  tasks:
+  - give|oak_log|128|Принеси 128 дубовых брёвен
+  - give|cobblestone|256|Принеси 256 булыжника
+  - give|bread|32|Принеси 32 хлеба
+  - mine|coal_ore|48|Добудь 48 угольной руды
+  - kill|zombie|20|Убей 20 зомби
+  - give|torch|64|Принеси 64 факела
+  - mine|stone|128|Добудь 128 камня
+s2:
+  name: '&aЭтап 2: Каменщик'
+  money: 4000
+  fire: 3
+  reward:
+  - diamond_pickaxe|1|&6Кирка каменщика|efficiency:5,unbreaking:3
+  - diamond_block|1|
+  - golden_apple|8
+  - experience_bottle|32
+  tasks:
+  - give|stone_bricks|256|Принеси 256 каменных кирпичей
+  - give|oak_sign|64|Принеси 64 дубовые таблички
+  - give|wheat|256|Принеси 256 пшеницы
+  - mine|iron_ore|64|Добудь 64 железной руды
+  - kill|skeleton|30|Убей 30 скелетов
+  - kill|creeper|15|Убей 15 криперов
+  - give|iron_chestplate|5|Принеси 5 железных нагрудников
+  - mine|copper_ore|48|Добудь 48 медной руды
+s3:
+  name: '&aЭтап 3: Фермер'
+  money: 6000
+  fire: 4
+  reward:
+  - diamond_hoe|1|&aМотыга агронома|efficiency:5,unbreaking:3,fortune:3
+  - golden_carrot|64
+  - golden_apple|8
+  - bone_meal|64
+  tasks:
+  - give|carrot|256|Принеси 256 моркови
+  - give|potato|256|Принеси 256 картофеля
+  - give|pumpkin|64|Принеси 64 тыквы
+  - give|melon_slice|256|Принеси 256 ломтиков арбуза
+  - give|sugar_cane|128|Принеси 128 сахарного тростника
+  - give|egg|32|Принеси 32 яйца
+  - kill|cow|25|Забей 25 коров
+  - kill|chicken|25|Забей 25 куриц
+s4:
+  name: '&eЭтап 4: Лесоруб'
+  money: 8000
+  fire: 5
+  reward:
+  - netherite_axe|1|&eТопор лесоруба|efficiency:5,sharpness:5,unbreaking:3
+  - emerald_block|1|
+  - oak_log|64
+  - golden_apple|10
+  tasks:
+  - give|birch_log|128|Принеси 128 берёзовых брёвен
+  - give|spruce_log|128|Принеси 128 еловых брёвен
+  - give|dark_oak_log|128|Принеси 128 брёвен тёмного дуба
+  - give|bookshelf|32|Принеси 32 книжные полки
+  - give|chest|64|Принеси 64 сундука
+  - give|charcoal|64|Принеси 64 древесного угля
+  - kill|spider|30|Убей 30 пауков
+s5:
+  name: '&eЭтап 5: Шахтёр'
+  money: 12000
+  fire: 6
+  reward:
+  - diamond_pickaxe|1|&6Бур Джамшута|efficiency:5,unbreaking:3|drill
+  - diamond_block|2|
+  - experience_bottle|64
+  - torch|64
+  tasks:
+  - mine|coal_ore|128|Добудь 128 угольной руды
+  - mine|iron_ore|128|Добудь 128 железной руды
+  - mine|gold_ore|64|Добудь 64 золотой руды
+  - mine|redstone_ore|64|Добудь 64 красной руды
+  - mine|lapis_ore|48|Добудь 48 лазуритовой руды
+  - mine|diamond_ore|24|Добудь 24 алмазной руды
+  - give|obsidian|48|Принеси 48 обсидиана
+s6:
+  name: '&eЭтап 6: Охотник'
+  money: 15000
+  fire: 8
+  reward:
+  - diamond_sword|1|&eТесак охотника|sharpness:5,looting:3,unbreaking:3
+  - bow|1|&eЛук охотника|power:5,infinity:1,flame:1
+  - arrow|1
+  - totem_of_undying|1
+  tasks:
+  - kill|zombie|75|Убей 75 зомби
+  - kill|skeleton|75|Убей 75 скелетов
+  - kill|creeper|40|Убей 40 криперов
+  - kill|enderman|20|Убей 20 эндерменов
+  - kill|drowned|20|Убей 20 утопленников
+  - kill|player|3|Победи 3 игроков
+  - give|rotten_flesh|128|Принеси 128 гнилой плоти
+  - give|bone|128|Принеси 128 костей
+s7:
+  name: '&6Этап 7: Бригадир'
+  money: 20000
+  fire: 10
+  reward:
+  - diamond_chestplate|1|&6Жилет бригадира|protection:5,unbreaking:3,mending:1
+  - emerald_block|2|
+  - totem_of_undying|1
+  - tnt|64
+  tasks:
+  - give|dark_oak_stairs|256|Принеси 256 ступеней из тёмного дуба
+  - give|glass|256|Принеси 256 стекла
+  - give|iron_block|16|Принеси 16 железных блоков
+  - give|gold_block|8|Принеси 8 золотых блоков
+  - give|white_concrete|128|Принеси 128 белого бетона
+  - give|lantern|64|Принеси 64 фонаря
+  - mine|emerald_ore|12|Добудь 12 изумрудной руды
+  - kill|player|5|Победи 5 игроков
+s8:
+  name: '&6Этап 8: Адский рабочий'
+  money: 25000
+  fire: 12
+  reward:
+  - netherite_ingot|2
+  - potion|4|||potion:long_fire_resistance
+  - golden_apple|24
+  - ender_pearl|16
+  tasks:
+  - mine|nether_quartz_ore|128|Добудь 128 кварцевой руды
+  - mine|nether_gold_ore|64|Добудь 64 незерской золотой руды
+  - mine|ancient_debris|6|Добудь 6 древних обломков
+  - give|blaze_rod|24|Принеси 24 огненных стержня
+  - give|magma_cream|16|Принеси 16 сгустков магмы
+  - give|nether_wart|64|Принеси 64 незерского нароста
+  - kill|piglin|20|Убей 20 пиглинов
+  - kill|ghast|5|Убей 5 гастов
+s9:
+  name: '&cЭтап 9: Прораб'
+  money: 40000
+  fire: 15
+  reward:
+  - netherite_sword|1|&cЛом прораба|sharpness:6,unbreaking:4,looting:3
+  - netherite_ingot|4
+  - enchanted_golden_apple|2
+  - tnt|64
+  - emerald_block|2|
+  tasks:
+  - give|quartz_block|128|Принеси 128 кварцевых блоков
+  - give|blaze_rod|32|Принеси 32 огненных стержня
+  - give|ender_pearl|32|Принеси 32 эндер-жемчуга
+  - mine|ancient_debris|8|Добудь 8 древних обломков
+  - kill|blaze|30|Убей 30 ифритов
+  - kill|wither_skeleton|15|Убей 15 визер-скелетов
+  - kill|player|10|Победи 10 игроков
+  - give|golden_apple|16|Принеси 16 золотых яблок
+  - give|ghast_tear|4|Принеси 4 слезы гаста
+s10:
+  name: '&cЭтап 10: Подрывник'
+  money: 50000
+  fire: 18
+  reward:
+  - tnt|64
+  - tnt|64
+  - netherite_block|1|
+  - totem_of_undying|2
+  - enchanted_golden_apple|2
+  tasks:
+  - give|tnt|128|Принеси 128 ТНТ
+  - give|gunpowder|192|Принеси 192 пороха
+  - give|sand|512|Принеси 512 песка
+  - give|redstone_block|32|Принеси 32 блока красного камня
+  - kill|creeper|100|Убей 100 криперов
+  - kill|witch|5|Убей 5 ведьм
+  - kill|player|15|Победи 15 игроков
+s11:
+  name: '&5Этап 11: Покоритель Края'
+  money: 70000
+  fire: 22
+  reward:
+  - elytra|1|&5Крылья бригады|unbreaking:4,mending:1
+  - firework_rocket|64
+  - netherite_ingot|6
+  - totem_of_undying|2
+  - shulker_box|2
+  tasks:
+  - give|ender_eye|16|Принеси 16 очей Края
+  - give|end_stone|256|Принеси 256 камня Края
+  - give|chorus_fruit|64|Принеси 64 плода хоруса
+  - give|shulker_shell|8|Принеси 8 панцирей шалкера
+  - kill|enderman|75|Убей 75 эндерменов
+  - kill|shulker|10|Убей 10 шалкеров
+  - kill|ender_dragon|1|Убей эндер-дракона
+s12:
+  name: '&5&lЭтап 12: Начальник'
+  money: 150000
+  fire: 40
+  reward:
+  - netherite_pickaxe|1|&5&lЗолотые руки Джамшута|efficiency:7,unbreaking:6,fortune:5,mending:1|drill
+  - netherite_helmet|1|&5Каска начальника|protection:6,unbreaking:5,mending:1
+  - netherite_block|1|
+  - totem_of_undying|3
+  - enchanted_golden_apple|5
+  tasks:
+  - give|netherite_ingot|4|Принеси 4 незеритовых слитка
+  - give|diamond_block|32|Принеси 32 алмазных блока
+  - give|emerald_block|16|Принеси 16 изумрудных блоков
+  - kill|wither|1|Убей визера
+  - kill|player|30|Победи 30 игроков
+  - mine|ancient_debris|24|Добудь 24 древних обломка
+  - give|ancient_debris|16|Принеси 16 древних обломков
+  - give|nether_star|1|Принеси звезду Незера
+daily:
+- give|cobblestone|256|Принеси 256 булыжника|600|1
+- give|oak_log|64|Принеси 64 дубовых бревна|600|1
+- give|wheat|128|Принеси 128 пшеницы|700|1
+- give|iron_ingot|48|Принеси 48 железных слитков|900|1
+- give|gold_ingot|24|Принеси 24 золотых слитка|1000|2
+- give|cooked_beef|48|Принеси 48 стейков|800|1
+- give|string|48|Принеси 48 нитей|700|1
+- give|leather|24|Принеси 24 кожи|700|1
+- give|diamond|8|Принеси 8 алмазов|1500|2
+- give|paper|64|Принеси 64 бумаги|600|1
+- mine|stone|256|Добудь 256 камня|600|1
+- mine|coal_ore|48|Добудь 48 угольной руды|700|1
+- mine|iron_ore|48|Добудь 48 железной руды|800|1
+- mine|gold_ore|24|Добудь 24 золотой руды|1000|2
+- mine|diamond_ore|10|Добудь 10 алмазной руды|1500|2
+- mine|lapis_ore|20|Добудь 20 лазуритовой руды|900|1
+- mine|emerald_ore|4|Добудь 4 изумрудной руды|1500|2
+- kill|zombie|30|Убей 30 зомби|700|1
+- kill|skeleton|25|Убей 25 скелетов|700|1
+- kill|creeper|12|Убей 12 криперов|900|1
+- kill|spider|20|Убей 20 пауков|700|1
+- kill|enderman|8|Убей 8 эндерменов|1200|2
+- kill|player|2|Победи 2 игроков|1500|3
+- kill|pig|15|Забей 15 свиней|500|1

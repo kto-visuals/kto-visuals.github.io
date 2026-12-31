@@ -52,6 +52,7 @@ regions:
     members: {}
     owners: {}
     flags:
+      pvp: deny
       mob-spawning: deny
       creeper-explosion: deny
       other-explosion: deny
@@ -65,7 +66,6 @@ regions:
       ice-melt: deny
       snow-fall: deny
       ice-form: deny
-      pvp: allow
       block-break: allow
       block-place: deny
       use: allow
