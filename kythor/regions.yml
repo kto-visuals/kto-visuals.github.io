@@ -1,0 +1,25 @@
+regions:
+  spawn:
+    type: cuboid
+    min: {x: -102, y: 145, z: -75}
+    max: {x: 102, y: 319, z: 75}
+    priority: 10
+    members: {}
+    owners: {}
+    flags:
+      pvp: deny
+      mob-spawning: deny
+      creeper-explosion: deny
+      other-explosion: deny
+      ghast-fireball: deny
+      tnt: deny
+      enderman-grief: deny
+      lighter: deny
+      fire-spread: deny
+      leaf-decay: deny
+      snow-melt: deny
+      ice-melt: deny
+      snow-fall: deny
+      invincible: allow
+      use: allow
+      chest-access: allow

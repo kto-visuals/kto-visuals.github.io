@@ -1,0 +1,21 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+        - ""
+        - "&f"
+        - ""
+        - ""
+        - ""
+        - "&7Анархия &8• &7без приватов и правил"
+        - "&fОнлайн: &b%online% &8• &fПинг: &b%ping% мс"
+        - "<#6FE3FF>&m                                            </#2F6BFF>"
+        - ""
+      footer:
+        - ""
+        - "<#6FE3FF>&m                                            </#2F6BFF>"
+        - "&b/tpr &7старт   &b/kit &7наборы   &b/spawn &7спавн"
+        - "&fkythor.mcserv.xyz"
+        - "&bС Новым 2027 годом!"
+        - ""

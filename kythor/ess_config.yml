@@ -1,0 +1,51 @@
+# Kythor - EssentialsX
+ops-name-color: 'none'
+change-displayname: true
+add-prefix-suffix: false
+locale: ru
+teleport-safety: true
+teleport-cooldown: 10
+teleport-delay: 5
+teleport-invulnerability: 5
+tpa-accept-cancellation: 60
+sethome-multiple:
+  default: 2
+  aqua: 3
+  hydra: 4
+  triton: 5
+  phonix: 6
+  nebula: 7
+  osiris: 8
+  morph: 9
+  axolot: 10
+  d_admin: 12
+  sponsor: 15
+  tiktok: 3
+  tiktok_plus: 4
+  youtube: 6
+command-cooldowns:
+  tpr: 60
+  feed: 300
+  heal: 600
+  repair: 1800
+starting-balance: 100
+currency-symbol: '$'
+max-money: 10000000000000
+min-money: 0
+custom-join-message: '&8[&a+&8] &7{PLAYER}'
+custom-quit-message: '&8[&c-&8] &7{PLAYER}'
+auto-afk: 300
+auto-afk-kick: -1
+chat:
+  radius: 0
+  format: '{PREFIX}{DISPLAYNAME}&8: &f{MESSAGE}'
+newbies:
+  announce-format: '&bНовый игрок на Kythor: &f{DISPLAYNAME}'
+  spawnpoint: default
+  kit: start
+respawn-listener-priority: high
+spawn-join-listener-priority: high
+respawn-at-home: true
+respawn-at-home-bed: true
+respawn-at-anchor: true
+spawn-on-join: false

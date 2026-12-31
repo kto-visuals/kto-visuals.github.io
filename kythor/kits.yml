@@ -1,0 +1,131 @@
+kits:
+  start:
+    delay: 3600
+    items:
+      - stone_sword 1
+      - stone_pickaxe 1
+      - stone_axe 1
+      - leather_helmet 1
+      - leather_chestplate 1
+      - leather_leggings 1
+      - leather_boots 1
+      - bread 16
+      - torch 16
+  newyear:
+    delay: 86400
+    items:
+      - iron_sword 1 name:&bЛедяной_клинок sharpness:2 unbreaking:2
+      - snowball 16
+      - cookie 32
+      - golden_carrot 8
+      - spruce_sapling 4
+  aqua:
+    delay: 86400
+    items:
+      - iron_helmet 1 protection:1 unbreaking:1
+      - iron_chestplate 1 protection:1 unbreaking:1
+      - iron_leggings 1 protection:1 unbreaking:1
+      - iron_boots 1 protection:1 unbreaking:1
+      - iron_sword 1 sharpness:1 unbreaking:1
+      - iron_pickaxe 1 efficiency:3 unbreaking:1
+      - golden_apple 4
+      - golden_carrot 16
+  hydra:
+    delay: 86400
+    items:
+      - iron_helmet 1 protection:2 unbreaking:2
+      - iron_chestplate 1 protection:2 unbreaking:2
+      - iron_leggings 1 protection:2 unbreaking:2
+      - iron_boots 1 protection:2 unbreaking:2
+      - iron_sword 1 sharpness:2 unbreaking:2
+      - iron_pickaxe 1 efficiency:4 unbreaking:2
+      - golden_apple 5
+      - golden_carrot 24
+  triton:
+    delay: 86400
+    items:
+      - iron_helmet 1 protection:2 unbreaking:2
+      - iron_chestplate 1 protection:2 unbreaking:2
+      - iron_leggings 1 protection:2 unbreaking:2
+      - iron_boots 1 protection:2 unbreaking:2
+      - iron_sword 1 sharpness:2 unbreaking:2
+      - iron_pickaxe 1 efficiency:4 unbreaking:2
+      - golden_apple 6
+      - golden_carrot 32
+  phonix:
+    delay: 86400
+    items:
+      - iron_helmet 1 protection:3 unbreaking:3
+      - iron_chestplate 1 protection:3 unbreaking:3
+      - iron_leggings 1 protection:3 unbreaking:3
+      - iron_boots 1 protection:3 unbreaking:3
+      - iron_sword 1 sharpness:3 unbreaking:3
+      - iron_pickaxe 1 efficiency:5 unbreaking:3
+      - golden_apple 8
+      - golden_carrot 32
+  nebula:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:1 unbreaking:1
+      - diamond_chestplate 1 protection:1 unbreaking:1
+      - diamond_leggings 1 protection:1 unbreaking:1
+      - diamond_boots 1 protection:1 unbreaking:1
+      - diamond_sword 1 sharpness:2 unbreaking:1
+      - diamond_pickaxe 1 efficiency:3 unbreaking:1
+      - golden_apple 8
+      - golden_carrot 32
+  osiris:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:2 unbreaking:2
+      - diamond_chestplate 1 protection:2 unbreaking:2
+      - diamond_leggings 1 protection:2 unbreaking:2
+      - diamond_boots 1 protection:2 unbreaking:2
+      - diamond_sword 1 sharpness:3 unbreaking:2
+      - diamond_pickaxe 1 efficiency:4 unbreaking:2
+      - golden_apple 10
+      - golden_carrot 40
+  morph:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:2 unbreaking:2
+      - diamond_chestplate 1 protection:2 unbreaking:2
+      - diamond_leggings 1 protection:2 unbreaking:2
+      - diamond_boots 1 protection:2 unbreaking:2
+      - diamond_sword 1 sharpness:3 unbreaking:2
+      - diamond_pickaxe 1 efficiency:4 unbreaking:2
+      - golden_apple 12
+      - golden_carrot 48
+  axolot:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:3 unbreaking:3
+      - diamond_chestplate 1 protection:3 unbreaking:3
+      - diamond_leggings 1 protection:3 unbreaking:3
+      - diamond_boots 1 protection:3 unbreaking:3
+      - diamond_sword 1 sharpness:4 unbreaking:3
+      - diamond_pickaxe 1 efficiency:5 unbreaking:3
+      - golden_apple 14
+      - golden_carrot 64
+  d_admin:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:3 unbreaking:3
+      - diamond_chestplate 1 protection:3 unbreaking:3
+      - diamond_leggings 1 protection:3 unbreaking:3
+      - diamond_boots 1 protection:3 unbreaking:3
+      - diamond_sword 1 sharpness:4 unbreaking:3
+      - diamond_pickaxe 1 efficiency:5 unbreaking:3
+      - golden_apple 16
+      - golden_carrot 64
+  sponsor:
+    delay: 86400
+    items:
+      - diamond_helmet 1 protection:4 unbreaking:3
+      - diamond_chestplate 1 protection:4 unbreaking:3
+      - diamond_leggings 1 protection:4 unbreaking:3
+      - diamond_boots 1 protection:4 unbreaking:3
+      - diamond_sword 1 sharpness:5 unbreaking:3
+      - diamond_pickaxe 1 efficiency:5 unbreaking:3
+      - golden_apple 24
+      - golden_carrot 64
