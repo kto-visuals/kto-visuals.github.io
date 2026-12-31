@@ -254,9 +254,9 @@ npcs:
     type: PLAYER
     location:
       world: world
-      x: -6.5
+      x: -4.5
       y: 201.0
-      z: 24.5
+      z: 25.5
       yaw: 0
       pitch: 0.0
     showInTab: false
@@ -285,9 +285,9 @@ npcs:
     type: PLAYER
     location:
       world: world
-      x: 7.5
+      x: 5.5
       y: 201.0
-      z: 24.5
+      z: 25.5
       yaw: 0
       pitch: 0.0
     showInTab: false
