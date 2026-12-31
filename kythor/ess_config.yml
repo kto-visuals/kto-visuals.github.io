@@ -44,7 +44,7 @@ auto-afk: 300
 auto-afk-kick: -1
 chat:
   radius: 0
-  format: '{PREFIX}{DISPLAYNAME}&8: &f{MESSAGE}'
+  format: '{PREFIX}{DISPLAYNAME}{SUFFIX}&8: &f{MESSAGE}'
 newbies:
   announce-format: '&bНовый игрок на Kythor: &f{DISPLAYNAME}'
   spawnpoint: none

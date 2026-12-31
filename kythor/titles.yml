@@ -1,0 +1,168 @@
+novichok:
+  name: '&7[Новичок]'
+  icon: wooden_sword
+  how: free
+  n: 1
+  text: Есть у каждого
+snezhok:
+  name: '&b[Снежок]'
+  icon: snowball
+  how: free
+  n: 1
+  text: Новогодний, есть у каждого
+ohotnik:
+  name: '&a[Охотник]'
+  icon: bow
+  how: mobs
+  n: 100
+  text: Убей 100 мобов
+istrebitel:
+  name: '&2[Истребитель]'
+  icon: zombie_head
+  how: mobs
+  n: 1000
+  text: Убей 1000 мобов
+mrak:
+  name: '&5[Гроза Тьмы]'
+  icon: wither_skeleton_skull
+  how: mobs
+  n: 5000
+  text: Убей 5000 мобов
+boec:
+  name: '&e[Боец]'
+  icon: iron_sword
+  how: kills
+  n: 5
+  text: Победи 5 игроков
+ubiyca:
+  name: '&c[Убийца]'
+  icon: diamond_sword
+  how: kills
+  n: 25
+  text: Победи 25 игроков
+palach:
+  name: '&4[Палач]'
+  icon: netherite_axe
+  how: kills
+  n: 100
+  text: Победи 100 игроков
+bessmertny:
+  name: '&4&l[Каратель]'
+  icon: netherite_sword
+  how: kills
+  n: 300
+  text: Победи 300 игроков
+neudachnik:
+  name: '&8[Неудачник]'
+  icon: bone
+  how: deaths
+  n: 25
+  text: Погибни 25 раз
+kamikadze:
+  name: '&6[Камикадзе]'
+  icon: tnt
+  how: deaths
+  n: 100
+  text: Погибни 100 раз
+podsobnik:
+  name: '&a[Подсобник]'
+  icon: stone_pickaxe
+  how: stage
+  n: 1
+  text: Пройди 1 этап у Джамшута
+brigadir:
+  name: '&6[Бригадир]'
+  icon: iron_pickaxe
+  how: stage
+  n: 4
+  text: Пройди 4 этапа у Джамшута
+prorab:
+  name: '&c[Прораб]'
+  icon: diamond_pickaxe
+  how: stage
+  n: 8
+  text: Пройди 8 этапов у Джамшута
+nachalnik:
+  name: '&5&l[Начальник]'
+  icon: netherite_pickaxe
+  how: stage
+  n: 12
+  text: Пройди всего Джамшута
+mestny:
+  name: '&3[Местный]'
+  icon: grass_block
+  how: hours
+  n: 5
+  text: Проведи на сервере 5 часов
+staroz:
+  name: '&9[Старожил]'
+  icon: clock
+  how: hours
+  n: 25
+  text: Проведи на сервере 25 часов
+legenda:
+  name: '&6&l[Легенда]'
+  icon: nether_star
+  how: hours
+  n: 100
+  text: Проведи на сервере 100 часов
+bogach:
+  name: '&e[Богач]'
+  icon: gold_ingot
+  how: coins
+  n: 50000
+  text: Накопи 50 000 монет
+magnat:
+  name: '&6[Магнат]'
+  icon: gold_block
+  how: coins
+  n: 500000
+  text: Накопи 500 000 монет
+torgash:
+  name: '&a[Торгаш]'
+  icon: emerald
+  how: buycoins
+  n: 10000
+  text: Можно купить за монеты
+volk:
+  name: '&7[Волк]'
+  icon: wolf_spawn_egg
+  how: buycoins
+  n: 25000
+  text: Можно купить за монеты
+korol:
+  name: '&e&l[Король]'
+  icon: golden_helmet
+  how: buycoins
+  n: 250000
+  text: Можно купить за монеты
+iskra:
+  name: '&6[Искра]'
+  icon: blaze_powder
+  how: buyfire
+  n: 10
+  text: Можно купить за огоньки
+demon:
+  name: '&4[Демон]'
+  icon: magma_cream
+  how: buyfire
+  n: 30
+  text: Можно купить за огоньки
+ledyanoy:
+  name: '&b&l[Ледяной]'
+  icon: blue_ice
+  how: buyfire
+  n: 50
+  text: Можно купить за огоньки
+feniks:
+  name: '&6&l[Феникс]'
+  icon: fire_charge
+  how: buyfire
+  n: 100
+  text: Можно купить за огоньки
+sozdatel:
+  name: '&b&l[Создатель]'
+  icon: command_block
+  how: owner
+  n: 1
+  text: Только для создателя сервера
