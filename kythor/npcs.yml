@@ -1,0 +1,436 @@
+npcs:
+  71a4ba0e-b020-561c-a377-37b9fbc914c6:
+    name: ded_moroz
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#FF5555><bold>Дед Мороз
+    type: PLAYER
+    location:
+      world: world
+      x: 0.5
+      y: 201.0
+      z: -13.5
+      yaw: -0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>С Новым годом! Держи
+            подарок.
+        '2':
+          action: player_command
+          value: kit newyear
+  bc040842-f098-51a0-b85e-181d4d4bb737:
+    name: snegurochka
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#8FE0FF><bold>Снегурочка
+    type: PLAYER
+    location:
+      world: world
+      x: -7.5
+      y: 201.0
+      z: -11.5
+      yaw: -29.7
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: kit start
+  cea01d68-7a9c-5a02-a8a5-7835175c9b0b:
+    name: puteshestvennik
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#7BE07B><bold>Путешественник
+    type: PLAYER
+    location:
+      world: world
+      x: 8.5
+      y: 201.0
+      z: -11.5
+      yaw: 29.7
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: tpr
+  27e58d8d-6619-5942-99b6-5b739dbc9dba:
+    name: letopisec
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#C9A0FF><bold>Летописец
+    type: PLAYER
+    location:
+      world: world
+      x: 14.5
+      y: 201.0
+      z: -5.5
+      yaw: 60.3
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rules
+  bf74a955-b138-5039-8168-f34385771c92:
+    name: gerold
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#FFD75E><bold>Герольд
+    type: PLAYER
+    location:
+      world: world
+      x: -13.5
+      y: 201.0
+      z: -5.5
+      yaw: -60.3
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Все привилегии сервера
+            на доске рядом со мной.
+  50366b94-2206-51fe-9120-37f85dfbb48e:
+    name: kuznec
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#FFB45E><bold>Кузнец
+    type: PLAYER
+    location:
+      world: world
+      x: 54.5
+      y: 201.0
+      z: 4.5
+      yaw: 90
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Чары, наковальня
+            и эндер-сундук у стены. Пользуйся!
+  5fcacc15-b119-5d2b-b159-a086a52b790e:
+    name: traktirshik
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#E8C48A><bold>Трактирщик
+    type: PLAYER
+    location:
+      world: world
+      x: -37.5
+      y: 201.0
+      z: 38.5
+      yaw: 180
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Согрейся у печи.
+            За пределами спавна никто не пощадит.
+  4398b27c-ce58-58eb-832f-974b2d40b62a:
+    name: elf
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#66E08A><bold>Эльф
+    type: PLAYER
+    location:
+      world: world
+      x: -11.5
+      y: 201.0
+      z: -18.5
+      yaw: -29.7
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Подарки под ёлкой
+            не трогать! Лучше загляни к Деду Морозу.
+  3ca975ec-d340-578f-801f-340b4c4b203e:
+    name: strazh1
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#9FD8FF><bold>Страж
+    type: PLAYER
+    location:
+      world: world
+      x: -6.5
+      y: 201.0
+      z: 24.5
+      yaw: 0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>На спавне драться
+            нельзя. Дальше каждый сам за себя.
+  2ec2e6e8-bc09-5a84-b607-292c35d9963d:
+    name: strazh2
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#9FD8FF><bold>Страж
+    type: PLAYER
+    location:
+      world: world
+      x: 7.5
+      y: 201.0
+      z: 24.5
+      yaw: 0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: '<#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Вышел за спавн
+            - береги вещи: после смерти они выпадают.'
+  70c1e5eb-d987-5aeb-8fee-fb2255c81d35:
+    name: lisa
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: FOX
+    location:
+      world: world
+      x: -24.5
+      y: 201.125
+      z: 5.5
+      yaw: -96.8
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  f53fc4d7-0091-5da8-937d-af8cb517e8cf:
+    name: medved
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: POLAR_BEAR
+    location:
+      world: world
+      x: -27.5
+      y: 201.0
+      z: -11.5
+      yaw: -63.4
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  5d775c9f-2786-5a0c-a224-37bcd1f9fb37:
+    name: kon
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: HORSE
+    location:
+      world: world
+      x: -26.5
+      y: 201.0
+      z: 17.5
+      yaw: 180
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  f5c78bae-b416-56c5-9a3f-a2d789839e7b:
+    name: krolik
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: RABBIT
+    location:
+      world: world
+      x: 8.5
+      y: 201.0
+      z: 38.5
+      yaw: 167.5
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+  45a39874-e817-5c60-a6be-cad0340da713:
+    name: sova
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PARROT
+    location:
+      world: world
+      x: -9.5
+      y: 201.0
+      z: 33.5
+      yaw: -162.1
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
