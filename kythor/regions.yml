@@ -1,8 +1,28 @@
 regions:
+  __global__:
+    type: global
+    priority: 0
+    members: {}
+    owners: {}
+    flags:
+      passthrough: deny
+      mob-spawning: deny
+      creeper-explosion: deny
+      other-explosion: deny
+      ghast-fireball: deny
+      tnt: deny
+      enderman-grief: deny
+      lighter: deny
+      fire-spread: deny
+      leaf-decay: deny
+      snow-melt: deny
+      ice-melt: deny
+      snow-fall: deny
+      ice-form: deny
   spawn:
     type: cuboid
-    min: {x: -102, y: 145, z: -75}
-    max: {x: 102, y: 319, z: 75}
+    min: {x: -199, y: -64, z: -199}
+    max: {x: 199, y: 319, z: 199}
     priority: 10
     members: {}
     owners: {}
@@ -20,6 +40,32 @@ regions:
       snow-melt: deny
       ice-melt: deny
       snow-fall: deny
-      invincible: allow
+      ice-form: deny
+      enderpearl: deny
       use: allow
       chest-access: allow
+  mine:
+    type: cuboid
+    min: {x: 200, y: -64, z: -199}
+    max: {x: 400, y: 319, z: 199}
+    priority: 10
+    members: {}
+    owners: {}
+    flags:
+      mob-spawning: deny
+      creeper-explosion: deny
+      other-explosion: deny
+      ghast-fireball: deny
+      tnt: deny
+      enderman-grief: deny
+      lighter: deny
+      fire-spread: deny
+      leaf-decay: deny
+      snow-melt: deny
+      ice-melt: deny
+      snow-fall: deny
+      ice-form: deny
+      pvp: allow
+      block-break: allow
+      block-place: deny
+      use: allow

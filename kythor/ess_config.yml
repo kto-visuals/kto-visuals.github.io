@@ -3,6 +3,12 @@ ops-name-color: 'none'
 change-displayname: true
 add-prefix-suffix: false
 locale: ru
+disabled-commands:
+  - kit
+  - kits
+  - tpr
+  - settpr
+  - spawn
 teleport-safety: true
 teleport-cooldown: 10
 teleport-delay: 5
@@ -24,7 +30,6 @@ sethome-multiple:
   tiktok_plus: 4
   youtube: 6
 command-cooldowns:
-  tpr: 60
   feed: 300
   heal: 600
   repair: 1800
@@ -41,11 +46,11 @@ chat:
   format: '{PREFIX}{DISPLAYNAME}&8: &f{MESSAGE}'
 newbies:
   announce-format: '&bНовый игрок на Kythor: &f{DISPLAYNAME}'
-  spawnpoint: default
-  kit: start
-respawn-listener-priority: high
-spawn-join-listener-priority: high
-respawn-at-home: true
+  spawnpoint: none
+  kit: ''
+respawn-listener-priority: none
+spawn-join-listener-priority: none
+respawn-at-home: false
 respawn-at-home-bed: true
 respawn-at-anchor: true
 spawn-on-join: false

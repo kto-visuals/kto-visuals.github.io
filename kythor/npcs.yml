@@ -5,7 +5,7 @@ npcs:
     displayName: <#FF5555><bold>Дед Мороз
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: 0.5
       y: 201.0
       z: -13.5
@@ -39,7 +39,7 @@ npcs:
     displayName: <#8FE0FF><bold>Снегурочка
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: -7.5
       y: 201.0
       z: -11.5
@@ -62,14 +62,14 @@ npcs:
       ANY_CLICK:
         '1':
           action: player_command
-          value: kit start
+          value: kits
   cea01d68-7a9c-5a02-a8a5-7835175c9b0b:
     name: puteshestvennik
     creator: 00000000-0000-0000-0000-000000000000
     displayName: <#7BE07B><bold>Путешественник
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: 8.5
       y: 201.0
       z: -11.5
@@ -92,18 +92,18 @@ npcs:
       ANY_CLICK:
         '1':
           action: player_command
-          value: tpr
+          value: rtp
   27e58d8d-6619-5942-99b6-5b739dbc9dba:
     name: letopisec
     creator: 00000000-0000-0000-0000-000000000000
     displayName: <#C9A0FF><bold>Летописец
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: 14.5
       y: 201.0
-      z: -5.5
-      yaw: 60.3
+      z: 9.5
+      yaw: 116.6
       pitch: 0.0
     showInTab: false
     spawnEntity: true
@@ -129,7 +129,38 @@ npcs:
     displayName: <#FFD75E><bold>Герольд
     type: PLAYER
     location:
-      world: world
+      world: spawn
+      x: -13.5
+      y: 201.0
+      z: 9.5
+      yaw: -116.6
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: message
+          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Все привилегии сервера
+            на доске рядом со мной.
+  9e5ff536-cd87-5a28-a110-a50f64c2170e:
+    name: jamshut
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#FFA033><bold>Джамшут
+    type: PLAYER
+    location:
+      world: spawn
       x: -13.5
       y: 201.0
       z: -5.5
@@ -151,16 +182,45 @@ npcs:
     actions:
       ANY_CLICK:
         '1':
-          action: message
-          value: <#6FE3FF><bold>Kythor</bold> <dark_gray>» <white>Все привилегии сервера
-            на доске рядом со мной.
+          action: player_command
+          value: jamshut
+  4448aea9-2ab3-59a5-b079-288e1a4b925f:
+    name: shahter
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#9FB4C8><bold>Шахтёр
+    type: PLAYER
+    location:
+      world: spawn
+      x: 14.5
+      y: 201.0
+      z: -5.5
+      yaw: 60.3
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 2.0
+    scale: 1.0
+    visibility_distance: 48
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: mine
   50366b94-2206-51fe-9120-37f85dfbb48e:
     name: kuznec
     creator: 00000000-0000-0000-0000-000000000000
     displayName: <#FFB45E><bold>Кузнец
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: 54.5
       y: 201.0
       z: 4.5
@@ -191,7 +251,7 @@ npcs:
     displayName: <#E8C48A><bold>Трактирщик
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: -37.5
       y: 201.0
       z: 38.5
@@ -222,7 +282,7 @@ npcs:
     displayName: <#66E08A><bold>Эльф
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: -11.5
       y: 201.0
       z: -18.5
@@ -253,7 +313,7 @@ npcs:
     displayName: <#9FD8FF><bold>Страж
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: -4.5
       y: 201.0
       z: 25.5
@@ -284,7 +344,7 @@ npcs:
     displayName: <#9FD8FF><bold>Страж
     type: PLAYER
     location:
-      world: world
+      world: spawn
       x: 5.5
       y: 201.0
       z: 25.5
@@ -315,7 +375,7 @@ npcs:
     displayName: <empty>
     type: FOX
     location:
-      world: world
+      world: spawn
       x: -24.5
       y: 201.125
       z: 5.5
@@ -340,7 +400,7 @@ npcs:
     displayName: <empty>
     type: POLAR_BEAR
     location:
-      world: world
+      world: spawn
       x: -27.5
       y: 201.0
       z: -11.5
@@ -365,7 +425,7 @@ npcs:
     displayName: <empty>
     type: HORSE
     location:
-      world: world
+      world: spawn
       x: -26.5
       y: 201.0
       z: 17.5
@@ -390,7 +450,7 @@ npcs:
     displayName: <empty>
     type: RABBIT
     location:
-      world: world
+      world: spawn
       x: 8.5
       y: 201.0
       z: 38.5
@@ -415,7 +475,7 @@ npcs:
     displayName: <empty>
     type: PARROT
     location:
-      world: world
+      world: spawn
       x: -9.5
       y: 201.0
       z: 33.5

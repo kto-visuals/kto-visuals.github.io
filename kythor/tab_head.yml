@@ -15,7 +15,7 @@ header-footer:
       footer:
         - ""
         - "<#6FE3FF>&m                                            </#2F6BFF>"
-        - "&b/tpr &7старт   &b/kit &7наборы   &b/spawn &7спавн"
+        - "&b/menu &7меню   &b/rtp &7телепорт   &b/kits &7киты"
         - "&fkythor.mcserv.xyz"
         - "&bС Новым 2027 годом!"
         - ""

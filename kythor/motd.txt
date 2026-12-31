@@ -1,6 +1,8 @@
 &8&m                                        
 &b&lKYTHOR &7- привет, &f{PLAYER}&7!
-&f/tpr &7- в случайную точку мира
-&f/kit start &7и &f/kit newyear &7- наборы
+&f/menu &7- главное меню
+&f/rtp &7- в случайную точку мира
+&f/kits &7- киты, &f/jamshut &7- задания
+&f/mine &7- автошахта, &f/privat &7- приваты
 &f/sethome&7, &f/home&7, &f/spawn&7, &f/tpa ник
 &8&m                                        
