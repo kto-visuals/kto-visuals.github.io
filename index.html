@@ -81,8 +81,8 @@ header a:hover{text-decoration:underline;text-underline-offset:5px}
   <h1>KTO Visuals: визуалы для Minecraft</h1>
   <p>Крылья, питомцы, ножи, машины и килл-эффекты прямо на твоём скине. Всё меняется в игре и всё бесплатно.</p>
   <div class="get">
-   <a class="btn main" data-file="KTO-Launcher.exe" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Launcher.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать KTO Launcher</b><small>Windows, 38 МБ. Визуалы ставятся сами</small></span></a>
-   <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Visuals-1.21.11.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать мод на 1.21.11</b><small>Файл .jar, 23 МБ. Нужен Fabric</small></span></a>
+   <a class="btn main" data-file="KTO-Launcher.exe" href="files/KTO-Launcher.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать KTO Launcher</b><small>Windows, 38 МБ. Визуалы ставятся сами</small></span></a>
+   <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="files/KTO-Visuals-1.21.11.jar" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать мод на 1.21.11</b><small>Файл .jar, 23 МБ. Нужен Fabric</small></span></a>
   </div>
  </div>
  <div class="year" role="group" aria-label="Время года в комнате">
@@ -169,10 +169,10 @@ header a:hover{text-decoration:underline;text-underline-offset:5px}
   <div class="ways">
    <div><h3>Через лаунчер, так проще</h3>
     <ol><li><span>Скачай KTO Launcher и открой его. Ставить программу не нужно.</span></li><li><span>Впиши ник и выбери версию игры.</span></li><li><span>Нажми «Играть». Minecraft, Java, Fabric и визуалы скачаются сами.</span></li></ol>
-    <a class="btn main" data-file="KTO-Launcher.exe" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Launcher.exe"><b>Скачать лаунчер</b></a></div>
+    <a class="btn main" data-file="KTO-Launcher.exe" href="files/KTO-Launcher.exe" download><b>Скачать лаунчер</b></a></div>
    <div><h3>Мод в свой лаунчер</h3>
     <ol><li><span>Поставь Minecraft 1.21.11 с <a href="https://fabricmc.net/use/installer/">Fabric</a>.</span></li><li><span>Скачай мод и <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> для 1.21.11.</span></li><li><span>Положи оба файла в папку <b>.minecraft/mods</b>.</span></li></ol>
-    <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Visuals-1.21.11.jar"><b>Скачать мод</b></a></div>
+    <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="files/KTO-Visuals-1.21.11.jar" download><b>Скачать мод</b></a></div>
   </div>
   <div class="vers"><span>В лаунчере визуалы работают на этих версиях:</span>1.20.4 <i></i>1.21.11 <i></i>26.1 <i></i>26.1.2 <i></i>26.2 <i></i>26.3 <i></i>26.4 <i></i>26.4.1</div>
  </div>
@@ -219,10 +219,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-betwe
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
 
-/* ---- адрес на GitHub: берётся из адреса сайта, менять ничего не нужно ---- */
+/* ---- адрес на GitHub: берётся из адреса сайта. Файлы лежат в папке files, а когда есть Release с ними, кнопки берут их оттуда: так GitHub считает скачивания ---- */
 const own=location.hostname.endsWith('.github.io'),owner=own?location.hostname.split('.')[0]:'kto-visuals';
 const part=own?location.pathname.split('/')[1]:'',repo=part&&part!=='index.html'?part:owner+'.github.io';
-for(const a of document.querySelectorAll('[data-file]'))a.href=`https://github.com/${owner}/${repo}/releases/latest/download/${a.dataset.file}`;
 
 /* ---- время года: сначала настоящее, потом по кнопке ---- */
 const pic=document.querySelector('.hero picture'),alt=pic.lastElementChild.alt;
@@ -259,8 +258,11 @@ if(old)show(old);
 fetch(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(l=>{
   const d={exe:0,jar:0};
   for(const r of l)for(const a of r.assets){if(/^KTO-Launcher.*\.exe$/.test(a.name))d.exe+=a.download_count;else if(/^KTO-Visuals.*\.jar$/.test(a.name))d.jar+=a.download_count}
+  const last=l.find(r=>!r.draft&&!r.prerelease);
+  for(const a of document.querySelectorAll('[data-file]')){const x=last?.assets.find(y=>y.name===a.dataset.file);if(x)a.href=x.browser_download_url}
+  if(!l.length)throw 0;
   show(d);try{localStorage.setItem('kto-count',JSON.stringify(d))}catch{}
-}).catch(()=>{if(!old){$('n').textContent='—';$('split').textContent='Счётчик сейчас недоступен. Обнови страницу чуть позже.'}});
+}).catch(e=>{if(!old){$('n').textContent='—';$('split').textContent=e===0?'Счётчик скоро заработает.':'Счётчик сейчас недоступен. Обнови страницу чуть позже.'}});
 }
 </script>
 </body>
