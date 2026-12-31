@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kto-visuals.github.io/sitemap.xml

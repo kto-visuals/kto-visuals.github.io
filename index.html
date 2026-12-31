@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru" data-season="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTO Visuals — визуалы для Minecraft, скачать бесплатно</title>
+<meta name="description" content="KTO Visuals — бесплатные визуалы для Minecraft: косметика, килл-эффекты, ножи, машины, HUD и студия. Скачай KTO Launcher для Windows или мод на 1.21.11.">
+<meta name="keywords" content="kto visuals, кто визуалс, визуалы майнкрафт, kto launcher, визуалы 1.21.11">
+<link rel="canonical" href="https://kto-visuals.github.io/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KTO Visuals — визуалы для Minecraft">
+<meta property="og:description" content="Косметика, килл-эффекты, ножи и студия. Лаунчер и мод на 1.21.11 бесплатно.">
+<meta property="og:url" content="https://kto-visuals.github.io/">
+<meta property="og:image" content="https://kto-visuals.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"KTO Visuals","alternateName":["kto visuals","KTO Визуалы"],"url":"https://kto-visuals.github.io/"},{"@type":"SoftwareApplication","name":"KTO Visuals","applicationCategory":"GameApplication","operatingSystem":"Windows","softwareVersion":"1.30.0","image":"https://kto-visuals.github.io/img/share.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}]}</script>
+<style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{--acc:#3168dd;--wood:#21130c;--wood2:#341f13;--cream:#f6e8d2;--ink:#2a180e;--soft:#d9c3a9}
+[data-season="1"]{--acc:#c93d75}[data-season="2"]{--acc:#0d7f91}[data-season="3"]{--acc:#bd5312}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--wood);color:var(--cream);font:500 17px/1.55 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip;color-scheme:dark}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-weight:800;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,50px)}
+h3{font-size:21px;font-weight:700;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.band{padding:clamp(56px,8vw,108px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:flex;align-items:center;gap:14px;min-height:66px;padding:11px 24px;border-radius:14px;text-decoration:none;line-height:1.2;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn b{display:block;font-weight:700;font-size:18px}
+.btn small{font-size:13px;font-weight:500;opacity:.88}
+.btn svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.main{background:var(--acc);color:#fff}
+.side{background:var(--cream);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(860px,100svh);display:flex;flex-direction:column;overflow:hidden;background:var(--wood)}
+.hero .room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 50%;opacity:0;transition:opacity .6s}
+.hero .room.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 34%,rgba(26,14,8,.78) 66%,rgba(26,14,8,.9)),linear-gradient(0deg,var(--wood),transparent 24%)}
+.hero>header,.hero>.copy,.hero>.year{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:28px;padding:20px max(5vw,18px);background:linear-gradient(rgba(20,10,5,.8),transparent)}
+header img{height:50px;width:auto;margin-right:auto}
+header a{text-decoration:none;font-weight:600;font-size:16px;text-shadow:0 1px 6px #000}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.copy{margin:auto max(5vw,18px) auto auto;width:min(520px,44vw);display:grid;gap:22px;padding:20px 0}
+.copy h1{font-size:clamp(36px,4.5vw,54px)}
+.copy p{color:#f3e2cb}
+.get{display:grid;gap:12px}
+.year{display:flex;gap:4px;margin:0 auto 34px;padding:5px;border-radius:99px;background:rgba(24,13,8,.84)}
+.year button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:var(--cream);font:600 15px Montserrat,sans-serif;cursor:pointer}
+.year button[aria-pressed=true]{background:var(--acc);color:#fff}
+@media(max-width:820px){
+ .hero{min-height:0}
+ .hero .room{height:min(94vw,560px);bottom:auto;object-position:50% 50%}
+ .hero:after{background:linear-gradient(180deg,transparent min(56vw,330px),var(--wood) min(94vw,560px))}
+ header{padding-block:14px;gap:18px}header .far{display:none}header img{height:42px}
+ .copy{width:auto;margin:min(60vw,360px) max(5vw,18px) 24px}
+ .year button{padding:0 14px}
+}
+</style>
+<section class="hero" id="top">
+ <picture><source media="(max-width:820px)" srcset="img/room0m.webp"><img class="room on" src="img/room0.webp" alt="Главное меню KTO Visuals: комната, где персонаж лежит на диване"></picture>
+ <header>
+  <img src="img/logo.png" width="398" height="194" alt="KTO Visuals">
+  <a class="far" href="#inside">Что внутри</a>
+  <a class="far" href="#install">Как поставить</a>
+  <a href="#faq">Вопросы</a>
+ </header>
+ <div class="copy">
+  <h1>KTO Visuals: визуалы для Minecraft</h1>
+  <p>Крылья, питомцы, ножи, машины и килл-эффекты прямо на твоём скине. Всё меняется в игре и всё бесплатно.</p>
+  <div class="get">
+   <a class="btn main" data-file="KTO-Launcher.exe" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Launcher.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать KTO Launcher</b><small>Windows, 38 МБ. Визуалы ставятся сами</small></span></a>
+   <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Visuals-1.21.11.jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span><b>Скачать мод на 1.21.11</b><small>Файл .jar, 23 МБ. Нужен Fabric</small></span></a>
+  </div>
+ </div>
+ <div class="year" role="group" aria-label="Время года в комнате">
+  <button id="s1">Весна</button><button id="s2">Лето</button><button id="s3">Осень</button><button id="s0">Зима</button>
+ </div>
+</section>
+
+<style>
+.kills .in{display:grid;gap:36px}
+.kills p{max-width:60ch;color:var(--soft)}
+.films{display:grid;grid-template-columns:1.62fr 1fr;gap:16px}
+.films figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#111}
+.films figure:first-child{grid-row:span 2}
+.films video{width:100%;height:100%;object-fit:cover}
+.films figcaption{position:absolute;left:18px;bottom:14px;font-weight:700;font-size:19px;color:#fff;text-shadow:0 1px 8px #000}
+@media(max-width:640px){.films{grid-template-columns:1fr}}
+</style>
+<section class="band kills" id="inside">
+ <div class="in">
+  <div style="display:grid;gap:14px"><h2>Победил и вызвал акулу</h2><p>Десять килл-эффектов. Любой можно посмотреть заранее в студии, ещё до захода в мир.</p></div>
+  <div class="films">
+   <figure><video src="img/shark.mp4" poster="img/shark.webp" muted loop playsinline preload="none"></video><figcaption>Акула</figcaption></figure>
+   <figure><video src="img/blades.mp4" poster="img/blades.webp" muted loop playsinline preload="none"></video><figcaption>Танец клинков</figcaption></figure>
+   <figure><video src="img/light.mp4" poster="img/light.webp" muted loop playsinline preload="none"></video><figcaption>Молния</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.wear{background:var(--cream);color:var(--ink)}
+.wear .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.wear .big{border-radius:18px;width:100%}
+.wear .num{font-weight:800;font-size:clamp(88px,14vw,176px);line-height:.86;letter-spacing:-.05em;color:var(--acc)}
+.wear .txt{display:grid;gap:18px}
+.wear .row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wear .row figure{margin:0}.wear .row img{border-radius:14px;width:100%}
+.wear figcaption{margin-top:9px;font-weight:600;font-size:16px}
+@media(max-width:760px){.wear .in{grid-template-columns:1fr}.wear .row{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band wear">
+ <div class="in">
+  <img class="big" src="img/wings.webp" width="1104" height="824" loading="lazy" alt="Крылья ангела, золотая корона и звёзды на скине">
+  <div class="txt"><div class="num">206</div><h2>вещей на твой скин</h2><p>Из них 120 ножей: керамбиты, бабочки и другие вместо обычного меча. Ещё крылья, короны, хвосты, ауры, питомцы и свой плащ из любой картинки. Включи сеть KTO, и твою косметику увидят другие игроки с KTO Visuals.</p></div>
+  <div class="row">
+   <figure><img src="img/dragon.webp" width="1104" height="824" loading="lazy" alt="Дракон летает вокруг игрока"><figcaption>Дракон вокруг тебя</figcaption></figure>
+   <figure><img src="img/car1.webp" width="1104" height="824" loading="lazy" alt="Жёлтая спортивная машина"><figcaption>Машина со своим номером</figcaption></figure>
+   <figure><img src="img/car3.webp" width="1104" height="824" loading="lazy" alt="Красный ретро-кабриолет"><figcaption>Кабриолет</figcaption></figure>
+   <figure><img src="img/trail.webp" width="1104" height="824" loading="lazy" alt="Фиолетовая полоска за бегущим игроком"><figcaption>Полоска за бегущим</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.menu{background:#0c1020;padding-bottom:0}
+.menu .in{display:grid;gap:34px}
+.menu .top{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end}
+.menu p{color:#c3c9dc}
+.menu kbd{font:700 .9em Montserrat,sans-serif;padding:3px 9px;border-radius:7px;background:#fff;color:#0c1020}
+.menu img{width:100%;border-radius:18px 18px 0 0}
+@media(max-width:760px){.menu .top{grid-template-columns:1fr}}
+</style>
+<section class="band menu">
+ <div class="in">
+  <div class="top"><h2>Одно меню на всё</h2><p>Нажми правый <kbd>Shift</kbd> в игре. Там бой, HUD, прицел, небо, погода, плеер и танцы. Есть поиск, а размер и цвета меняются.</p></div>
+  <img src="img/menu.webp" width="1920" height="1080" loading="lazy" alt="Меню KTO Visuals с косметикой">
+ </div>
+</section>
+
+<style>
+.put .in{display:grid;gap:44px}
+.ways{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,90px)}
+.ways>div{display:grid;gap:20px;align-content:start}
+.ways ol{padding:0;list-style:none;counter-reset:n;display:grid;gap:16px}
+.ways li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:14px;color:#ecd9c1}
+.ways li:before{content:counter(n);width:38px;height:38px;border-radius:10px;background:var(--wood2);display:grid;place-items:center;font-weight:700;color:#fff}
+.ways .btn{justify-self:start}
+.vers{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:20px;border-top:1px solid #563823;padding-top:26px}
+.vers span{color:var(--soft);font-weight:500;font-size:17px;flex-basis:100%}
+@media(max-width:760px){.ways{grid-template-columns:1fr}}
+</style>
+<section class="band put" id="install">
+ <div class="in">
+  <h2>Как поставить</h2>
+  <div class="ways">
+   <div><h3>Через лаунчер, так проще</h3>
+    <ol><li><span>Скачай KTO Launcher и открой его. Ставить программу не нужно.</span></li><li><span>Впиши ник и выбери версию игры.</span></li><li><span>Нажми «Играть». Minecraft, Java, Fabric и визуалы скачаются сами.</span></li></ol>
+    <a class="btn main" data-file="KTO-Launcher.exe" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Launcher.exe"><b>Скачать лаунчер</b></a></div>
+   <div><h3>Мод в свой лаунчер</h3>
+    <ol><li><span>Поставь Minecraft 1.21.11 с <a href="https://fabricmc.net/use/installer/">Fabric</a>.</span></li><li><span>Скачай мод и <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> для 1.21.11.</span></li><li><span>Положи оба файла в папку <b>.minecraft/mods</b>.</span></li></ol>
+    <a class="btn side" data-file="KTO-Visuals-1.21.11.jar" href="https://github.com/kto-visuals/kto-visuals.github.io/releases/latest/download/KTO-Visuals-1.21.11.jar"><b>Скачать мод</b></a></div>
+  </div>
+  <div class="vers"><span>В лаунчере визуалы работают на этих версиях:</span>1.20.4 <i></i>1.21.11 <i></i>26.1 <i></i>26.1.2 <i></i>26.2 <i></i>26.3 <i></i>26.4 <i></i>26.4.1</div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--wood2)}
+.faq .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 70px}
+.faq details{border-bottom:1px solid #5f402a}
+.faq summary{cursor:pointer;padding:19px 0;font-weight:700;font-size:19px}
+.faq p{padding:0 0 22px;max-width:64ch;color:#ecd9c1}
+.faq code{font:500 13px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:760px){.faq .in{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="faq">
+ <div class="in">
+  <h2>Вопросы</h2>
+  <div>
+   <details open><summary>Почему антивирус ругается на лаунчер?</summary><p>Лаунчер новый и без платной цифровой подписи, а ещё он сам скачивает и запускает игру. Поэтому несколько антивирусов на VirusTotal помечают его как подозрительный. Не отключай защиту. Если сомневаешься, проверь файл сам или поставь только мод.</p></details>
+   <details><summary>Как проверить, что файл настоящий?</summary><p>Качай только с этого сайта и сравни код SHA-256 на VirusTotal. Лаунчер 1.30.0:<br><code>7905479d8123a9842c373c8833b33040d554457c1b7df1bedecc3bd8ecccaac1</code><br>Мод 1.30.0 на 1.21.11:<br><code>b0298576c2cea1ba857a79f14d493973827b5045405e825e1da7991ded923f9b</code></p></details>
+   <details><summary>Это бесплатно?</summary><p>Да, и лаунчер, и мод бесплатные.</p></details>
+   <details><summary>Можно играть с визуалами на серверах?</summary><p>У каждого сервера свои правила. Посмотри их перед игрой или спроси у администрации, какие моды разрешены.</p></details>
+   <details><summary>Мой старый лаунчер останется?</summary><p>Да. KTO Launcher ставит игру в свою папку, поэтому другой лаунчер продолжит работать как раньше.</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+.count{background:var(--acc);color:#fff;transition:background .6s}
+.count .in{display:grid;grid-template-columns:auto 1fr;gap:18px 48px;align-items:end}
+.count output{font-weight:800;font-size:clamp(84px,17vw,230px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.count h2{font-size:clamp(26px,3.4vw,40px)}
+.count p{margin-top:10px}
+footer{padding:34px max(5vw,18px) 44px;font-size:15px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+@media(max-width:700px){.count .in{grid-template-columns:1fr}}
+</style>
+<section class="band count" aria-live="polite">
+ <div class="in"><output id="n">0</output><div><h2 id="word">скачиваний KTO Visuals</h2><p id="split">Считаем…</p></div></div>
+</section>
+<footer><div class="in"><span>KTO Visuals 1.30.0</span><span>Неофициальный проект. Не связан с Mojang и Microsoft и не одобрен ими.</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement;
+
+/* ---- адрес на GitHub: берётся из адреса сайта, менять ничего не нужно ---- */
+const own=location.hostname.endsWith('.github.io'),owner=own?location.hostname.split('.')[0]:'kto-visuals';
+const part=own?location.pathname.split('/')[1]:'',repo=part&&part!=='index.html'?part:owner+'.github.io';
+for(const a of document.querySelectorAll('[data-file]'))a.href=`https://github.com/${owner}/${repo}/releases/latest/download/${a.dataset.file}`;
+
+/* ---- время года: сначала настоящее, потом по кнопке ---- */
+const pic=document.querySelector('.hero picture'),alt=pic.lastElementChild.alt;
+function season(s){
+  root.dataset.season=s;
+  for(let i=0;i<4;i++)$('s'+i).setAttribute('aria-pressed',i===s);
+  if(!$('r'+s)){
+    const p=document.createElement('picture');p.id='r'+s;
+    p.innerHTML=`<source media="(max-width:820px)" srcset="img/room${s}m.webp"><img class="room" src="img/room${s}.webp">`;
+    p.lastElementChild.alt=alt;document.querySelector('.hero').prepend(p);
+  }
+  const img=$('r'+s).lastElementChild,show=()=>{if(+root.dataset.season!==s)return;for(const r of document.querySelectorAll('.room'))r.classList.toggle('on',r===img)};
+  img.decode().then(show,show);
+}
+pic.id='r0';
+for(let i=0;i<4;i++)$('s'+i).onclick=()=>season(i);
+season(Math.floor((new Date().getMonth()+1)%12/3));
+
+/* ---- ролики идут, только пока их видно ---- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const eye=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()},{threshold:.25});
+for(const v of document.querySelectorAll('video')){if(calm)v.controls=true;eye.observe(v)}
+
+/* ---- счётчик: настоящие числа GitHub по всем выпускам ---- */
+const f=n=>n.toLocaleString('ru-RU');
+const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'скачивание':a>1&&a<5&&(b<12||b>14)?'скачивания':'скачиваний'};
+function show(d){
+  const n=d.exe+d.jar;
+  $('n').textContent=f(n);$('word').textContent=word(n)+' KTO Visuals';
+  $('split').textContent=`Лаунчер: ${f(d.exe)}. Мод на 1.21.11: ${f(d.jar)}.`;
+}
+let old=null;try{old=JSON.parse(localStorage.getItem('kto-count'))}catch{}
+if(old)show(old);
+fetch(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(l=>{
+  const d={exe:0,jar:0};
+  for(const r of l)for(const a of r.assets){if(/^KTO-Launcher.*\.exe$/.test(a.name))d.exe+=a.download_count;else if(/^KTO-Visuals.*\.jar$/.test(a.name))d.jar+=a.download_count}
+  show(d);try{localStorage.setItem('kto-count',JSON.stringify(d))}catch{}
+}).catch(()=>{if(!old){$('n').textContent='—';$('split').textContent='Счётчик сейчас недоступен. Обнови страницу чуть позже.'}});
+}
+</script>
+</body>
+</html>
