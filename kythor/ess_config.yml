@@ -34,7 +34,7 @@ command-cooldowns:
   heal: 600
   repair: 1800
 starting-balance: 100
-currency-symbol: ' монет'
+currency-symbol: ''
 currency-symbol-suffix: true
 max-money: 10000000000000
 min-money: 0
