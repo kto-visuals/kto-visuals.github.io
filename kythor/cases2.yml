@@ -18,8 +18,6 @@ talisman:
   at: -5 201 11
   how: Ключ продаётся в /shop
   drops:
-  - 25|coins|5000
-  - 20|fire|30
   - 16|talisman|sveta
   - 14|talisman|okeana
   - 10|talisman|ognya
@@ -34,8 +32,6 @@ sphere:
   at: 5 201 11
   how: Ключ продаётся в /shop
   drops:
-  - 25|coins|10000
-  - 20|fire|50
   - 18|sphere|snega
   - 12|sphere|glubin
   - 8|sphere|vetra
@@ -59,12 +55,17 @@ donate:
   - 10|key|talisman
   - 10|talisman|ognya
   - 9|sphere|snega
-  - 10|rank|aqua
-  - 7|rank|hydra
-  - 4.5|rank|triton
-  - 3|rank|phonix
-  - 1.6|rank|nebula
-  - 0.9|rank|osiris
-  - 0.5|rank|morph
-  - 0.3|rank|axolot
-  - 0.2|rank|d_admin
+  - 10|rank|aqua:30
+  - 7|rank|hydra:30
+  - 4.5|rank|triton:30
+  - 3|rank|phonix:30
+  - 1.6|rank|nebula:30
+  - 0.9|rank|osiris:30
+  - 0.5|rank|morph:30
+  - 3|rank|aqua:90
+  - 2|rank|hydra:90
+  - 1.2|rank|triton:90
+  - 0.8|rank|phonix:90
+  - 0.4|rank|nebula:90
+  - 0.2|rank|osiris:90
+  - 0.1|rank|morph:90

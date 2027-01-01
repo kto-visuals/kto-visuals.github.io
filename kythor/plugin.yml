@@ -1,5 +1,5 @@
 name: Kythor
-version: '1.6'
+version: '1.7'
 main: kythor.Kythor
 api-version: '1.21'
 load: POSTWORLD
