@@ -1,5 +1,5 @@
 name: Kythor
-version: '1.9.1'
+version: '1.9.2'
 main: kythor.Kythor
 api-version: '1.21'
 load: POSTWORLD
@@ -10,6 +10,7 @@ commands:
   menu: {description: Главное меню}
   kits: {description: Меню китов}
   kit: {description: Взять кит}
+  setspawn: {description: Точка спавна, permission: kythor.owner}
   spawn: {description: На спавн}
   mine: {description: На автошахту, aliases: [shahta, шахта]}
   jamshut: {description: Задания Джамшута, aliases: [quests, quest]}
