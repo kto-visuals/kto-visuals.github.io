@@ -86,6 +86,7 @@ public final class Kythor extends JavaPlugin implements Listener{
    if(a.length>0)switch(a[0]){case"mine"->{mine.reset();msg(s,"Шахта обновляется.");return true;}
     case"resetkd"->{Player t=a.length>1?Bukkit.getPlayer(a[1]):null;if(t==null){msg(s,"§cИгрок не в сети.");return true;}Data.of(t).kd.clear();Data.of(t).dirty=true;msg(s,"Кулдауны сброшены: "+t.getName());return true;}
     case"fire"->{fire(s,a);return true;}
+    case"casetest"->{if(!(s instanceof Player))cases.test(s,a.length>1?a[1]:null);return true;}
     case"case"->{if(s instanceof Player p)cases.place(p,a.length>1?a[1]:null);return true;}
     case"talisman"->{Player t=a.length>2?Bukkit.getPlayer(a[1]):null;Talis.T o=a.length>2?talis.all.get(a[2]):null;if(t==null||o==null){msg(s,"/kythor talisman ник название. Есть: "+String.join(", ",talis.all.keySet()));return true;}give(t,List.of(talis.item(o)));msg(s,"Выдано: "+o.name+" §fигроку "+t.getName());return true;}
     case"sphere"->{Player t=a.length>2?Bukkit.getPlayer(a[1]):null;Spheres.S o=a.length>2?spheres.all.get(a[2]):null;if(t==null||o==null){msg(s,"/kythor sphere ник название. Есть: "+String.join(", ",spheres.all.keySet()));return true;}give(t,List.of(spheres.item(o)));msg(s,"Выдано: "+o.name+" §fигроку "+t.getName());return true;}
@@ -390,10 +391,13 @@ final class Cases implements Listener{static final class Drop{double w;String ty
  void stop(){for(Case c:all.values()){if(c.show!=null)c.show.end();clear(c);}}
  static float face(Case c){return(float)Math.toDegrees(Math.atan2(c.x-0.0,2.0-c.z));}
  void second(){for(Player p:Bukkit.getOnlinePlayers()){Data d=Data.of(p);if(!d.pend.isEmpty()&&!busy(p)&&k.authed(p))give(p,d);}
-  if(k.spawn.getPlayers().isEmpty())return;for(Case c:all.values()){if(!k.spawn.isChunkLoaded(c.x>>4,c.z>>4))continue;Block b=k.spawn.getBlockAt(c.x,c.y,c.z);if(b.getType()==Material.AIR||b.getType()==Material.SNOW){boolean in=false;for(Player p:k.spawn.getPlayers())if(Math.abs(p.getLocation().getX()-c.x-.5)<.9&&Math.abs(p.getLocation().getZ()-c.z-.5)<.9&&Math.abs(p.getLocation().getY()-c.y)<2)in=true;if(in)continue;b.setType(Material.BARRIER);}
+  if(!k.spawn.getPlayers().isEmpty())ensure();}
+ void ensure(){for(Case c:all.values()){if(!k.spawn.isChunkLoaded(c.x>>4,c.z>>4))continue;Block b=k.spawn.getBlockAt(c.x,c.y,c.z);if(b.getType()==Material.AIR||b.getType()==Material.SNOW){boolean in=false;for(Player p:k.spawn.getPlayers())if(Math.abs(p.getLocation().getX()-c.x-.5)<.9&&Math.abs(p.getLocation().getZ()-c.z-.5)<.9&&Math.abs(p.getLocation().getY()-c.y)<2)in=true;if(in)continue;b.setType(Material.BARRIER);}
    if(c.box==null||!c.box.isValid()){if(c.box!=null)c.box.remove();c.box=k.spawn.spawn(at(c,.5),ItemDisplay.class,e->{base(e);e.setItemStack(box(c,false));e.setRotation(face(c),0);});}
    if(c.text==null||!c.text.isValid()){if(c.text!=null)c.text.remove();c.text=k.spawn.spawn(at(c,1.45),TextDisplay.class,e->{base(e);e.setBillboard(Display.Billboard.VERTICAL);e.setShadowed(true);e.setText(title(c));});}
    if(c.show==null)k.spawn.spawnParticle(Particle.END_ROD,c.x+.5,c.y+.9,c.z+.5,2,.45,.3,.45,.01);}}
+ // проверка анимации из консоли: приз никому не выдаётся
+ void test(CommandSender s,String id){Case c=id==null?null:all.get(id);if(c==null||c.show!=null){Kythor.msg(s,"нет кейса или занят");return;}k.spawn.getChunkAtAsync(c.x>>4,c.z>>4,true).thenAccept(q->Bukkit.getScheduler().runTask(k,()->{ensure();Kythor.msg(s,"кейс "+c.id+": блок "+k.spawn.getBlockAt(c.x,c.y,c.z).getType()+", модель "+(c.box!=null&&c.box.isValid())+", надпись "+(c.text!=null&&c.text.isValid()));if(c.box!=null)c.show=new Show(new UUID(0,0),"Проверка",c,c.drops.get(0));}));}
  String title(Case c){return c.name+"\n§7ПКМ: открыть   ЛКМ: призы";}
  static void base(Display e){e.setPersistent(false);e.setBrightness(new Display.Brightness(15,15));e.setTeleportDuration(2);e.setViewRange(1.2f);}
  Location at(Case c,double h){return new Location(k.spawn,c.x+.5,c.y+h,c.z+.5,0,0);}
@@ -405,13 +409,13 @@ final class Cases implements Listener{static final class Drop{double w;String ty
   if(keys(p,c)<1){Kythor.msg(p,"Нет ключа. "+c.how);Kythor.snd(p,"minecraft:block.chest.locked",1,1);view(p,c);return;}
   double r=Kythor.R.nextDouble()*c.sum;Drop win=c.drops.get(0);for(Drop d:c.drops){win=d;r-=d.w;if(r<0)break;}
   // приз записан сразу: выход или перезапуск его не отнимет
-  Data d=Data.of(p);d.pend.add(win.type+"|"+win.arg);add(p.getUniqueId(),c,-1);c.show=new Show(p,c,win);}
+  Data d=Data.of(p);d.pend.add(win.type+"|"+win.arg);add(p.getUniqueId(),c,-1);c.show=new Show(p.getUniqueId(),p.getName(),c,win);}
  void give(Player p,Data d){List<String> l=new ArrayList<>(d.pend);d.pend.clear();d.dirty=true;for(String s:l){String[] a=s.split("\\|",2);switch(a[0]){case"coins"->Eco.add(p,Long.parseLong(a[1]));case"fire"->d.fire+=Long.parseLong(a[1]);case"item"->Kythor.give(p,List.of(Kythor.item(a[1])));case"sphere"->{Spheres.S o=k.spheres.all.get(a[1]);if(o!=null)Kythor.give(p,List.of(k.spheres.item(o)));}case"talisman"->{Talis.T o=k.talis.all.get(a[1]);if(o!=null)Kythor.give(p,List.of(k.talis.item(o)));}case"key"->{Case o=all.get(a[1]);if(o!=null)d.keys.merge(o.id,1,Integer::sum);}
     case"rank"->{if(p.hasPermission("group."+a[1])){int b=BACK.getOrDefault(a[1],0);d.fire+=b;Kythor.msg(p,"Такая привилегия или выше у тебя уже есть, держи "+Kythor.cost(b,true));}else Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"lp user "+p.getUniqueId()+" parent add "+a[1]);}}}
   d.save();p.saveData();Kythor.msg(p,"Приз из кейса у тебя!");}
  // ---- анимация открытия
  final class Show implements Runnable{final UUID u;final String name;final Case c;final Drop win;final ItemDisplay[] it=new ItemDisplay[8];TextDisplay label;int t;double ang;final BukkitTask task;boolean done;
-  Show(Player p,Case c,Drop w){u=p.getUniqueId();name=p.getName();this.c=c;win=w;if(c.text!=null)c.text.setText(c.name+"\n§7Открывает §b"+name);task=Bukkit.getScheduler().runTaskTimer(k,this,1,1);}
+  Show(UUID id,String nm,Case c,Drop w){u=id;name=nm;this.c=c;win=w;if(c.text!=null)c.text.setText(c.name+"\n§7Открывает §b"+name);task=Bukkit.getScheduler().runTaskTimer(k,this,1,1);}
   void s(String n,float v,float q){k.spawn.playSound(at(c,1),"minecraft:"+n,v,q);}
   void pt(Particle q,double x,double y,double z,int n,double d,double sp){k.spawn.spawnParticle(q,c.x+.5+x,c.y+y,c.z+.5+z,n,d,d,d,sp);}
   void scale(Display e,float v,int ticks){e.setInterpolationDelay(0);e.setInterpolationDuration(ticks);e.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(0,0,0),new org.joml.AxisAngle4f(0,0,0,1),new org.joml.Vector3f(v,v,v),new org.joml.AxisAngle4f(0,0,0,1)));}
@@ -433,7 +437,7 @@ final class Cases implements Listener{static final class Drop{double w;String ty
     Player p=Bukkit.getPlayer(u);done=true;if(p!=null){p.sendTitle("§6§lПоздравляем!","§f"+win.label,5,50,15);Data d=Data.of(p);if(!d.pend.isEmpty()&&k.authed(p))give(p,d);}if(chance<5)Bukkit.broadcastMessage(Kythor.P+"§b"+name+" §fвыбил "+win.label+" §fиз "+c.name+"§f! Шанс "+pct(chance));}
    if(t<290){if(t%4==0){double a=t*.2;for(int i=0;i<4;i++)pt(Particle.END_ROD,Math.cos(a+i*1.57)*1.1,1.2,Math.sin(a+i*1.57)*1.1,1,0,.01);}return;}
    end();}
-  void end(){task.cancel();for(ItemDisplay e:it)if(e!=null)e.remove();if(label!=null)label.remove();if(c.box!=null){c.box.setItemStack(box(c,false));c.box.setRotation(face(c),0);}if(c.text!=null)c.text.setText(title(c));if(t>=290)s("block.ender_chest.close",.8f,1);c.show=null;}}}
+  void end(){task.cancel();for(ItemDisplay e:it)if(e!=null)e.remove();if(label!=null)label.remove();if(c.box!=null){c.box.setItemStack(box(c,false));c.box.setRotation(face(c),0);}if(c.text!=null)c.text.setText(title(c));if(t>=290){s("block.ender_chest.close",.8f,1);if(u.getLeastSignificantBits()==0)k.getLogger().info("Анимация "+c.id+" прошла до конца");}c.show=null;}}}
 // ================= скупщик
 final class Buyer{final Map<Material,Double> pr=new HashMap<>();final double other;final Kythor k;
  Buyer(Kythor k){this.k=k;YamlConfiguration y=Util.yml("buyer.yml");other=y.getDouble("other");ConfigurationSection s=y.getConfigurationSection("prices");int bad=0;for(String i:s.getKeys(false)){Material m=Material.matchMaterial(i);if(m!=null)pr.put(m,s.getDouble(i));}}
