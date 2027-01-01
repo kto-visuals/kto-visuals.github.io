@@ -1,0 +1,70 @@
+free:
+  name: '&a&lБесплатный кейс'
+  price: 0
+  at: -9 201 7
+  how: 'Ключ раз в 7 дней: /free'
+  drops:
+  - 30|coins|500
+  - 20|coins|1500
+  - 8|coins|4000
+  - 12|item|experience_bottle|32
+  - 12|item|golden_apple|4
+  - 10|item|diamond|5
+  - 6|fire|2
+  - 2|fire|5
+talisman:
+  name: '&d&lКейс талисманов'
+  price: 129
+  at: -5 201 11
+  how: Ключ продаётся в /shop
+  drops:
+  - 25|coins|5000
+  - 20|fire|30
+  - 16|talisman|sveta
+  - 14|talisman|okeana
+  - 10|talisman|ognya
+  - 7|talisman|vetra
+  - 4|talisman|zemli
+  - 2.5|talisman|zhizni
+  - 1.2|talisman|yarosti
+  - 0.3|talisman|kythor
+sphere:
+  name: '&b&lКейс сфер'
+  price: 199
+  at: 5 201 11
+  how: Ключ продаётся в /shop
+  drops:
+  - 25|coins|10000
+  - 20|fire|50
+  - 18|sphere|snega
+  - 12|sphere|glubin
+  - 8|sphere|vetra
+  - 6|sphere|rudokopa
+  - 4.5|sphere|medvedya
+  - 3|sphere|volka
+  - 1.5|sphere|titana
+  - 1|sphere|aresa
+  - 0.6|sphere|ikara
+  - 0.3|sphere|new_year
+  - 0.08|sphere|haosa
+  - 0.02|sphere|kythor
+donate:
+  name: '&6&lДонат-кейс'
+  price: 249
+  at: 9 201 7
+  how: Ключ продаётся в /shop
+  drops:
+  - 23|coins|15000
+  - 20|fire|75
+  - 10|key|talisman
+  - 10|talisman|ognya
+  - 9|sphere|snega
+  - 10|rank|aqua
+  - 7|rank|hydra
+  - 4.5|rank|triton
+  - 3|rank|phonix
+  - 1.6|rank|nebula
+  - 0.9|rank|osiris
+  - 0.5|rank|morph
+  - 0.3|rank|axolot
+  - 0.2|rank|d_admin

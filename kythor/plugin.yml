@@ -1,0 +1,46 @@
+name: Kythor
+version: '1.6'
+main: kythor.Kythor
+api-version: '1.21'
+load: POSTWORLD
+softdepend: [Vault]
+loadbefore: [Essentials, EssentialsSpawn, FancyNpcs]
+commands:
+  rtp: {description: Случайный телепорт}
+  menu: {description: Главное меню}
+  kits: {description: Меню китов}
+  kit: {description: Взять кит}
+  spawn: {description: На спавн}
+  mine: {description: На автошахту, aliases: [shahta, шахта]}
+  jamshut: {description: Задания Джамшута, aliases: [quests, quest]}
+  titles: {description: Титулы, aliases: [title, titul, титулы]}
+  spheres: {description: Сферы, aliases: [sphere, sfera, сферы, сфера]}
+  talismans: {description: Талисманы, aliases: [talisman, талисманы]}
+  cases: {description: Кейсы на спавне, aliases: [case, кейсы, кейс]}
+  key: {description: Твои ключи от кейсов, aliases: [keys, ключи, ключ]}
+  free: {description: Бесплатный ключ раз в 7 дней}
+  buyer: {description: Скупщик, aliases: [sellall, скупщик]}
+  check: {description: Вызвать на проверку, permission: kythor.check, aliases: [проверка]}
+  uncheck: {description: Отпустить с проверки, permission: kythor.check, aliases: [отпустить]}
+  ban: {description: Забанить, permission: kythor.ban, aliases: [бан]}
+  unban: {description: Разбанить, permission: kythor.unban, aliases: [pardon, разбан]}
+  shop: {description: Донат-магазин, aliases: [donate, донат, магазин]}
+  design: {description: Красивые или обычные меню}
+  daily: {description: Задания дня}
+  ah: {description: Аукцион, aliases: [auction, аук]}
+  ogonki: {description: Твои огоньки, aliases: [fire, огоньки]}
+  privat: {description: Приваты, aliases: [private, приват]}
+  kythor: {description: Управление, permission: kythor.admin}
+permissions:
+  kythor.admin: {default: op}
+  kythor.owner: {default: op}
+  kythor.check: {default: op}
+  kythor.ban: {default: op}
+  kythor.ban.forever: {default: op}
+  kythor.unban: {default: op}
+  kythor.kit.nocd: {default: false}
+  kythor.ah.10: {default: false}
+  kythor.ah.15: {default: false}
+  kythor.ah.20: {default: false}
+  kythor.ah.30: {default: false}
+

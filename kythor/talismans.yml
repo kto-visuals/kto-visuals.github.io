@@ -1,0 +1,70 @@
+sveta:
+  name: '&e&lТалисман Света'
+  price: 79
+  text:
+  - Ночное зрение
+  - Спешка II
+  effects:
+  - night_vision:0
+  - haste:1
+okeana:
+  name: '&3&lТалисман Океана'
+  price: 79
+  text:
+  - Дыхание под водой
+  - Грация дельфина
+  effects:
+  - water_breathing:0
+  - dolphins_grace:0
+ognya:
+  name: '&6&lТалисман Огня'
+  price: 99
+  text:
+  - Не горишь в огне и лаве
+  effects:
+  - fire_resistance:0
+vetra:
+  name: '&a&lТалисман Ветра'
+  price: 149
+  text:
+  - Скорость II
+  - Прыгучесть II
+  effects:
+  - speed:1
+  - jump_boost:1
+zemli:
+  name: '&2&lТалисман Земли'
+  price: 199
+  text:
+  - Сопротивление урону I
+  effects:
+  - resistance:0
+zhizni:
+  name: '&d&lТалисман Жизни'
+  price: 249
+  text:
+  - Регенерация I
+  effects:
+  - regeneration:0
+yarosti:
+  name: '&c&lТалисман Ярости'
+  price: 349
+  text:
+  - Сила II
+  - Скорость I
+  effects:
+  - strength:1
+  - speed:0
+kythor:
+  name: '&b&lТалисман Kythor'
+  price: 699
+  text:
+  - Сила II
+  - Скорость II
+  - Сопротивление урону I
+  - Регенерация I
+  effects:
+  - strength:1
+  - speed:1
+  - resistance:0
+  - regeneration:0
