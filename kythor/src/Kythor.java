@@ -94,7 +94,7 @@ public final class Kythor extends JavaPlugin implements Listener{
    if(a.length>0)switch(a[0]){case"mine"->{mine.reset();msg(s,"Шахта обновляется.");return true;}
     case"resetkd"->{Player t=a.length>1?Bukkit.getPlayer(a[1]):null;if(t==null){msg(s,"§cИгрок не в сети.");return true;}Data.of(t).kd.clear();Data.of(t).dirty=true;msg(s,"Кулдауны сброшены: "+t.getName());return true;}
     case"fire"->{fire(s,a);return true;}
-    case"stand"->{stand.cmd(s);return true;}
+    case"stand"->{stand.cmd(s,a);return true;}
     case"banner"->{if(s instanceof Player p)banner.move(p);return true;}
     case"gear"->{Player t=a.length>2?Bukkit.getPlayer(a[1]):null;if(t==null||!gear.all.containsKey(a[2])&&!gear.pots.containsKey(a[2])){msg(s,"/kythor gear ник название число. Есть: "+String.join(", ",gear.all.keySet())+", "+String.join(", ",gear.pots.keySet()));return true;}ItemStack i=gear.any(a[2],gear.pots.containsKey(a[2])?1:a.length>3&&a[3].matches("\\d{1,2}")?Math.max(1,Integer.parseInt(a[3])):1);give(t,List.of(i));msg(s,"Выдано: "+Util.label(i));return true;}
     case"fixspawn"->{if(!(s instanceof Player))cases.fix(s);return true;}
@@ -682,7 +682,8 @@ final class Stand implements Listener{final Kythor k;final File f;int ox,oy,oz,b
  void put(int u,int h,int v,String d){Block q=b(u,h,v);old.putIfAbsent(Temp.id(q),q.getBlockData().getAsString());q.setBlockData(Bukkit.createBlockData("minecraft:"+d),false);}
  void clear(){for(TextDisplay d:txt)d.remove();txt.clear();}
  void undo(){clear();old.forEach((a,b)->{try{Temp.back(a,b);}catch(Exception e){k.getLogger().severe("стенд: "+e);}});old.clear();up=false;}
- void cmd(CommandSender s){int x=-20,y=201,z=-8,b=-1,c=0;if(s instanceof Player p){if(p.getWorld()!=k.spawn){Kythor.msg(p,"Стенд можно поставить только на спавне.");return;}Location l=p.getLocation();double a=Math.toRadians(l.getYaw());if(Math.abs(Math.sin(a))>Math.abs(Math.cos(a))){b=Math.sin(a)>0?-1:1;c=0;}else{b=0;c=Math.cos(a)>0?1:-1;}x=l.getBlockX()+b*2;y=l.getBlockY();z=l.getBlockZ()+c*2;}
+ // из консоли: stand x y z сторона, куда стенд уходит вглубь
+ void cmd(CommandSender s,String[] a0){int x=-20,y=201,z=-8,b=-1,c=0;if(!(s instanceof Player)&&a0.length>4)try{x=Integer.parseInt(a0[1]);y=Integer.parseInt(a0[2]);z=Integer.parseInt(a0[3]);b=a0[4].equals("west")?-1:a0[4].equals("east")?1:0;c=b!=0?0:a0[4].equals("south")?1:-1;}catch(NumberFormatException e){Kythor.msg(s,"stand x y z west|east|south|north");return;}if(s instanceof Player p){if(p.getWorld()!=k.spawn){Kythor.msg(p,"Стенд можно поставить только на спавне.");return;}Location l=p.getLocation();double a=Math.toRadians(l.getYaw());if(Math.abs(Math.sin(a))>Math.abs(Math.cos(a))){b=Math.sin(a)>0?-1:1;c=0;}else{b=0;c=Math.cos(a)>0?1:-1;}x=l.getBlockX()+b*2;y=l.getBlockY();z=l.getBlockZ()+c*2;}
   int X=ox,Y=oy,Z=oz,B=bx,C=bz;boolean was=up;if(was)undo();at(x,y,z,b,c);String bad=null;for(int u=-7;u<=7&&bad==null;u++)for(int v=0;v<5;v++)for(int h=0;h<8;h++){Material m=b(u,h,v).getType();if(m!=Material.AIR&&m!=Material.SNOW){bad=m.name().toLowerCase(Locale.ROOT)+" "+b(u,h,v).getX()+" "+b(u,h,v).getY()+" "+b(u,h,v).getZ();break;}}
   if(bad!=null){Kythor.msg(s,"§cЗдесь мешает блок: "+bad+". Нужно ровное место 15x5.");if(was){at(X,Y,Z,B,C);build();}return;}build();Kythor.msg(s,"Стенд приватов построен, блоков: "+old.size());}
  static String face(int x,int z){return x>0?"east":x<0?"west":z>0?"south":"north";}
