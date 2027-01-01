@@ -11,7 +11,7 @@ scoreboard:
       lines:
         - "&f Онлайн||&a%online%"
         - "&f"
-        - "%luckperms-prefix%"
+        - "%luckperms-prefix%%kythor_left%"
         - " "
         - "&f &b&l%player%"
         - "&r&f"
@@ -25,7 +25,7 @@ scoreboard:
       lines:
         - "&f Онлайн &7» &a%online%"
         - "&f"
-        - "%luckperms-prefix%"
+        - "%luckperms-prefix%%kythor_left%"
         - " "
         - "&f &b&l%player%"
         - "&r&f"

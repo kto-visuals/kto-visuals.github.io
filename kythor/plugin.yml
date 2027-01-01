@@ -1,9 +1,9 @@
 name: Kythor
-version: '1.8'
+version: '1.9'
 main: kythor.Kythor
 api-version: '1.21'
 load: POSTWORLD
-softdepend: [Vault]
+softdepend: [Vault, LuckPerms]
 loadbefore: [Essentials, EssentialsSpawn, FancyNpcs]
 commands:
   rtp: {description: Случайный телепорт}
@@ -25,6 +25,12 @@ commands:
   ban: {description: Забанить, permission: kythor.ban, aliases: [бан]}
   unban: {description: Разбанить, permission: kythor.unban, aliases: [pardon, разбан]}
   event: {description: Ивенты, aliases: [events, евент, ивент, ивенты]}
+  traps: {description: Ловушки и расходники, aliases: [trapki, трапки]}
+  potions: {description: Зелья, aliases: [зелья]}
+  password: {description: Сменить пароль, aliases: [пароль]}
+  visuals: {description: Скачать KTO Visuals}
+  v: {description: Стать невидимым для всех, permission: kythor.owner, aliases: [vanish]}
+  spec: {description: Скрытое наблюдение, permission: kythor.owner, aliases: [спек]}
   items: {description: Особые предметы}
   shop: {description: Донат-магазин, aliases: [donate, донат, магазин]}
   design: {description: Красивые или обычные меню}

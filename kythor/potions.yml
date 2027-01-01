@@ -1,0 +1,72 @@
+killer:
+  name: '&c&lЗелье Берсерка'
+  price: 35
+  color: 12589080
+  splash: 0
+  effects:
+  - strength:2:180
+  - speed:1:180
+medic:
+  name: '&d&lЗелье Медика'
+  price: 39
+  color: 16743112
+  splash: 0
+  effects:
+  - regeneration:1:45
+  - health_boost:2:180
+  - absorption:1:120
+winner:
+  name: '&6&lЗелье Победителя'
+  price: 79
+  color: 16762928
+  splash: 0
+  effects:
+  - strength:2:180
+  - speed:2:180
+  - resistance:0:180
+  - fire_resistance:0:180
+agent:
+  name: '&7&lЗелье Агента'
+  price: 45
+  color: 5267568
+  splash: 0
+  effects:
+  - invisibility:0:600
+  - speed:1:600
+  - night_vision:0:600
+miner:
+  name: '&e&lЗелье Шахтёра'
+  price: 19
+  color: 14725216
+  splash: 0
+  effects:
+  - haste:3:600
+  - night_vision:0:600
+  - fire_resistance:0:600
+acid:
+  name: '&2&lКислота'
+  price: 39
+  color: 6344736
+  splash: 1
+  effects:
+  - poison:1:20
+  - weakness:1:40
+  - slowness:1:20
+flash:
+  name: '&f&lВспышка'
+  price: 35
+  color: 16777215
+  splash: 1
+  effects:
+  - blindness:0:10
+  - glowing:0:60
+  - nausea:0:10
+death:
+  name: '&8&lЧёрная смерть'
+  price: 59
+  color: 2099224
+  splash: 1
+  effects:
+  - wither:2:12
+  - slowness:2:12
+  - mining_fatigue:1:12
