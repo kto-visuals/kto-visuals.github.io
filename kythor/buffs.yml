@@ -1,0 +1,66 @@
+vampire:
+  item: netherite_sword|1|&c&lМеч Вампира|sharpness:7,sweeping_edge:3,unbreaking:5,mending:1
+  price: 499
+  text:
+  - Лечит тебя на 15% от урона
+  effects: []
+  model: 1
+ice:
+  item: netherite_sword|1|&b&lЛедяной клинок|sharpness:7,sweeping_edge:3,unbreaking:5,mending:1
+  price: 449
+  text:
+  - 20% шанс замедлить врага на 3 секунды
+  effects: []
+  model: 1
+thunder:
+  item: netherite_axe|1|&e&lТопор Грома|sharpness:7,efficiency:6,unbreaking:5,mending:1
+  price: 549
+  text:
+  - 12% шанс ударить врага молнией
+  effects: []
+  model: 1
+hunter:
+  item: bow|1|&a&lЛук Охотника|power:7,punch:2,infinity:1,unbreaking:5
+  price: 399
+  text:
+  - Отравляет на 4 секунды
+  - Подсвечивает цель на 6 секунд
+  effects: []
+  model: 0
+miner:
+  item: netherite_helmet|1|&e&lШлем Шахтёра|protection:5,unbreaking:5,mending:1,aqua_affinity:1,respiration:3
+  price: 299
+  text:
+  - Ночное зрение
+  - Спешка II
+  effects:
+  - night_vision:0
+  - haste:1
+  model: 0
+titan:
+  item: netherite_chestplate|1|&5&lНагрудник Титана|protection:5,unbreaking:5,mending:1
+  price: 649
+  text:
+  - Сопротивление урону I
+  - Не горишь в огне и лаве
+  effects:
+  - resistance:0
+  - fire_resistance:0
+  model: 0
+wind:
+  item: netherite_leggings|1|&a&lПоножи Ветра|protection:5,unbreaking:5,mending:1
+  price: 399
+  text:
+  - Скорость II
+  effects:
+  - speed:1
+  model: 0
+jumper:
+  item: netherite_boots|1|&d&lБотинки Прыгуна|protection:5,unbreaking:5,mending:1,depth_strider:3
+  price: 299
+  text:
+  - Прыгучесть II
+  - Нет урона от падения
+  effects:
+  - jump_boost:1
+  model: 0

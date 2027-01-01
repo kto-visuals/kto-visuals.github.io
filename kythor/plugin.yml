@@ -1,5 +1,5 @@
 name: Kythor
-version: '1.7'
+version: '1.8'
 main: kythor.Kythor
 api-version: '1.21'
 load: POSTWORLD
@@ -24,6 +24,8 @@ commands:
   uncheck: {description: Отпустить с проверки, permission: kythor.check, aliases: [отпустить]}
   ban: {description: Забанить, permission: kythor.ban, aliases: [бан]}
   unban: {description: Разбанить, permission: kythor.unban, aliases: [pardon, разбан]}
+  event: {description: Ивенты, aliases: [events, евент, ивент, ивенты]}
+  items: {description: Особые предметы}
   shop: {description: Донат-магазин, aliases: [donate, донат, магазин]}
   design: {description: Красивые или обычные меню}
   daily: {description: Задания дня}
