@@ -653,11 +653,14 @@ final class Hide implements Listener{final Kythor k;final Map<UUID,Object[]> spe
  @EventHandler public void ping(com.destroystokyo.paper.event.server.PaperServerListPingEvent e){int n=0;for(Player p:Bukkit.getOnlinePlayers())if(van(p)){n++;e.getListedPlayers().removeIf(x->x.id().equals(p.getUniqueId()));}if(n>0)e.setNumPlayers(Math.max(0,e.getNumPlayers()-n));}}
 // ================= чат: рядом и на весь сервер
 final class Chat implements Listener{final Kythor k;static final int LOCAL=7,GLOBAL=30,R=100;Chat(Kythor k){this.k=k;}
+ final Map<UUID,Boolean> ch=new ConcurrentHashMap<>();
+ // метку ставим последними: EssentialsChat собирает строку сам и затирает обычный формат
+ @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void mark(io.papermc.paper.event.player.AsyncChatEvent e){Boolean g=ch.remove(e.getPlayer().getUniqueId());if(g==null)return;io.papermc.paper.chat.ChatRenderer o=e.renderer();net.kyori.adventure.text.Component t=net.kyori.adventure.text.Component.text(g?"(G) ":"(L) ",g?net.kyori.adventure.text.format.NamedTextColor.GOLD:net.kyori.adventure.text.format.NamedTextColor.GRAY);e.renderer((s,n,m,v)->net.kyori.adventure.text.Component.empty().append(t).append(o.render(s,n,m,v)));}
  static int min(Player p){return p.getStatistic(Statistic.PLAY_ONE_MINUTE)/1200;}
  static boolean free(Player p){return p.hasPermission("kythor.owner")||Guard.rank(p)>0;}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void chat(AsyncPlayerChatEvent e){Player p=e.getPlayer();String t=e.getMessage();if(k.hide.van(p)){e.setCancelled(true);Kythor.msg(p,"§cТы скрыт, сообщение тебя выдаст. Сначала §e/v");return;}
   boolean g=t.startsWith("!")&&t.trim().length()>1;int m=min(p),need=g?GLOBAL:LOCAL;if(m<need&&!free(p)){e.setCancelled(true);Kythor.msg(p,(g?"Глобальный чат":"Чат")+" откроется через §e"+(need-m)+" мин §fигры на сервере."+(g&&m>=LOCAL?" Пока пиши без §e!§f, тебя услышат рядом.":""));return;}
-  if(g){e.setMessage(t.substring(1).trim());e.setFormat("§6(G) §r"+e.getFormat());return;}e.setFormat("§7(L) §r"+e.getFormat());Location l=p.getLocation();int n=0;for(Iterator<Player> i=e.getRecipients().iterator();i.hasNext();){Player q=i.next();if(q==p)continue;if(q.getWorld()!=p.getWorld()||q.getLocation().distanceSquared(l)>R*R)i.remove();else if(!k.hide.van(q)&&!k.hide.spec.containsKey(q.getUniqueId()))n++;}
+  if(g){e.setMessage(t.substring(1).trim());ch.put(p.getUniqueId(),true);return;}ch.put(p.getUniqueId(),false);Location l=p.getLocation();int n=0;for(Iterator<Player> i=e.getRecipients().iterator();i.hasNext();){Player q=i.next();if(q==p)continue;if(q.getWorld()!=p.getWorld()||q.getLocation().distanceSquared(l)>R*R)i.remove();else if(!k.hide.van(q)&&!k.hide.spec.containsKey(q.getUniqueId()))n++;}
   if(n==0)Kythor.msg(p,"Рядом никого нет. Чтобы услышали все, начни с §e!§f: §7!привет");}}
 // ================= рекламный щит KTO Visuals на спавне
 final class Banner implements Listener{final Kythor k;final File f;double x=-15.5,y=203.19,z=-13.5;float yaw=-38.7f;ItemDisplay d;TextDisplay t;final Set<String> hit=new HashSet<>();final Map<UUID,Long> kd=new HashMap<>();
