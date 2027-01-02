@@ -1,5 +1,5 @@
 name: Kythor
-version: '2.0.2'
+version: '2.1'
 main: kythor.Kythor
 api-version: '1.21'
 load: POSTWORLD
@@ -39,8 +39,9 @@ commands:
   daily: {description: Задания дня}
   clan: {description: Кланы, aliases: [clans, клан, кланы]}
   tops: {description: Топы, aliases: [top, топ, топы]}
-  expbottle: {description: Бутылочка с твоим опытом за 500 монет, aliases: [bottle, xpbottle, бутылочка]}
+  expbottle: {description: Бутылочки с твоими уровнями, aliases: [bottle, xpbottle, бутылочка]}
   holo: {description: Летающий текст, permission: kythor.owner, aliases: [hologram, текст, баннер]}
+  report: {description: Пожаловаться на игрока, aliases: [жалоба, репорт]}
   skip: {description: Пропуск заданий Джамшута, permission: kythor.owner}
   anticheat: {description: Античит, permission: kythor.owner, aliases: [ac, античит]}
   ah: {description: Аукцион, aliases: [auction, аук]}
