@@ -1,0 +1,30 @@
+free:
+- 30|coins|300
+- 18|coins|800
+- 5|coins|2000
+- 18|fire|1
+- 6|fire|3
+- 8|item|golden_apple|2
+- 8|item|experience_bottle|16
+- 6|item|cooked_beef|16
+- 5|item|diamond|2
+gift:
+- 22|coins|2000
+- 12|coins|7500
+- 4|coins|25000
+- 14|fire|10
+- 6|fire|40
+- 1.5|fire|150
+- 8|key|free
+- 4|key|talisman
+- 2.5|key|sphere
+- 1.5|key|donate
+- 5|talisman|sveta
+- 4|talisman|ognya
+- 2|sphere|snega
+- 6|gear|trap*1
+- 5|gear|snow*4
+- 4|gear|plast*1
+- 10|item|diamond_block|3
+- 5|item|enchanted_golden_apple|1
+- 6|item|netherite_ingot|2
